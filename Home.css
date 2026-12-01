@@ -4,7 +4,7 @@
     text-decoration: none;
 }
 body {
-    background-color: white;
+    background-color: rgb(228, 228, 228);
     justify-content: center;
 }
 .navbar {
@@ -190,7 +190,7 @@ body {
         }
 
         .kategori-item {
-            background: linear-gradient(to right, rgb(26, 26, 26), rgb(0, 0, 0));
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
             border-radius: 12px;
             padding: 20px 2px;
             text-align: center;
@@ -207,13 +207,13 @@ body {
         .kategori-item span {
             font-size: 20px;
             font-weight: bolder;
-            color: #ffffff;
+            color: #000000;
         }
         .span-p {
             font-size: 13px;
             margin: auto;
             margin-top: -4%;
-            color: #ffffff;
+            color: #000000;
         }
         .container-text {
             margin: 43px;
