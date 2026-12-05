@@ -1,9 +1,11 @@
 
+/* ================= RESET ================= */
 * {
     margin: 0;
     padding: 0;
-    text-decoration: none;
     box-sizing: border-box;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
 a:focus,
@@ -16,12 +18,11 @@ button:active {
     box-shadow: none;
 }
 
-
+/* ================= BODY ================= */
 body {
     background-color: rgb(228, 228, 228);
-    justify-content: center;
+    color: #29245C;
 }
-
 
 .navbar {
     display: flex;
@@ -41,7 +42,9 @@ body {
     white-space: nowrap;
 }
 
+
 .search-form {
+    position: relative;
     flex: 1;
 }
 
@@ -66,7 +69,6 @@ body {
 .nav-link:hover {
     color: #7357C8;
 }
-
 
 .dropdown-kategori {
     position: relative;
@@ -119,26 +121,69 @@ body {
     display: block;
 }
 
+/* ================= SUB DROPDOWN ================= */
+.sub-dropdown-menu {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    background-color: white;
+    min-width: 180px;
+    border-radius: 8px;
+    padding: 10px 0;
+    list-style: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
 
+.dropdown-menu-custom .has-submenu:hover .sub-dropdown-menu {
+    display: block;
+}
+
+/* ================= SEARCH HISTORY ================= */
 .search-history {
     display: none;
     position: absolute;
-    background-color: white;
+    top: 100%;
+    left: 0;
     width: 100%;
-    z-index: 20;
-    box-shadow: 0 2px 8px rgba(41, 36, 92, 0.15);
+    margin-top: 8px;
+    padding: 0;
     list-style: none;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    overflow: hidden;
 }
 
 .search-history.active {
     display: block;
 }
 
-.nav-item {
-    color: black;
+.history-item,
+#searchHistory .list-group-item {
+    font-size: 17px;
+    padding: 12px 20px;
+    background-color: white;
+    border: none;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
 }
 
+.history-item:last-child,
+#searchHistory .list-group-item:last-child {
+    border-bottom: none;
+}
 
+.history-item:hover,
+#searchHistory .list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* ================= BANNER UTAMA ================= */
 .banner {
     position: relative;
     margin: auto;
@@ -148,7 +193,6 @@ body {
     width: 100%;
     display: block;
 }
-
 
 .card-text-wrapper {
     position: absolute;
@@ -163,7 +207,6 @@ body {
     z-index: 10;
 }
 
-
 .card-btn-wrapper {
     position: absolute;
     bottom: 6%;
@@ -172,19 +215,22 @@ body {
     z-index: 10;
 }
 
-
 .btn-beli {
+    display: inline-block;
     color: white;
     font-weight: bold;
-    background: linear-gradient(to right, rgb(77, 41, 41), rgb(0, 0, 0));
+    background-image: linear-gradient(
+        to right,
+        rgb(77, 41, 41) 0%,
+        black 50%,
+        rgb(77, 41, 41) 100%
+    );
+    background-size: 200% auto;
+    background-position: left center;
     padding: 22px 65px;
     border-radius: 8px;
     cursor: pointer;
-    display: inline-block;
     font-size: clamp(14px, 1.5vw, 18px);
-    background-image: linear-gradient(to right, rgb(77, 41, 41) 0%, rgb(0, 0, 0) 50%, rgb(77, 41, 41) 100%);
-    background-size: 200% auto;
-    background-position: left center;
     transition: all 0.6s ease-out;
 }
 
@@ -192,7 +238,6 @@ body {
     transform: scale(1.02);
     background-position: right center;
 }
-
 
 .card-title {
     color: black;
@@ -215,6 +260,14 @@ body {
     margin: auto;
 }
 
+/* ================= MENU MERK GADGET ================= */
+.container-text {
+    margin: 43px;
+    font-size: 30px;
+    margin-top: 2%;
+    font-weight: bold;
+    color: black;
+}
 
 .menu-container {
     display: flex;
@@ -231,14 +284,13 @@ body {
     gap: 15px;
     cursor: pointer;
     text-align: center;
-    background-color: #000000;
+    background-color: black;
     padding: 30px;
     margin: auto;
     border-radius: 10px;
     width: 50%;
-    transition: 0.2s ease-in-out;
-    text-decoration: none;
     color: white;
+    transition: 0.2s ease-in-out;
 }
 
 .menu-item img {
@@ -251,25 +303,25 @@ body {
 .menu-label {
     font-size: 22px;
     font-weight: 800;
-    color: #ffffff;
+    color: white;
 }
 
 .menu-item:hover {
     transform: scale(1.02);
-    background: #000000;
+    background: black;
 }
 
-
+/* ================= PRODUK POPULER ================= */
 .kategori-title {
     margin: 43px;
     font-size: 30px;
     margin-top: 4%;
     font-weight: bold;
-    color: #000000;
+    color: black;
 }
 
 .kategori-container {
-    background-color: #ffffff;
+    background-color: white;
     border-radius: 20px;
     padding: 7px;
     margin: 37px;
@@ -290,6 +342,7 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 20px;
+    transition: 0.2s ease-in-out;
 }
 
 .kategori-item img {
@@ -301,27 +354,75 @@ body {
 .kategori-item span {
     font-size: 20px;
     font-weight: bolder;
-    color: #000000;
+    color: black;
 }
 
 .kategori-item:hover {
     transform: scale(1.01);
     cursor: pointer;
-    transition: 0.2s ease-in-out;
 }
 
 .span-p {
     font-size: 13px;
     margin: auto;
     margin-top: -4%;
-    color: #000000;
+    color: black;
 }
 
+.img-product {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
 
-.container-text {
-    margin: 43px;
-    font-size: 30px;
-    margin-top: 2%;
-    font-weight: bold;
-    color: #000000;
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 15px;
+    }
+
+    .navbar-brand {
+        font-size: 30px;
+    }
+
+    .search-form {
+        order: 2;
+        flex-basis: 100%;
+    }
+
+    .nav-link {
+        margin: 5px;
+        font-size: 14px;
+    }
+
+    .kategori-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .kategori-container {
+        margin: 15px;
+    }
+
+    .kategori-title,
+    .container-text {
+        margin: 25px 15px;
+        font-size: 24px;
+    }
+
+    .menu-container {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .menu-item {
+        padding: 20px 10px;
+    }
+
+    .menu-label {
+        font-size: 18px;
+    }
+
+    .btn-beli {
+        padding: 12px 25px;
+    }
 }
