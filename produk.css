@@ -1,5 +1,5 @@
 
-/* RESET */
+
 * {
     margin: 0;
     padding: 0;
@@ -7,12 +7,11 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
     background-color: white;
     color: #29245C;
 }
 
-/* NAVBAR */
+
 .navbar {
     display: flex;
     align-items: center;
@@ -25,6 +24,9 @@ body {
     font-size: 40px;
     font-weight: bold;
     color: #29245C;
+    text-decoration: none;
+    line-height: 1;
+    white-space: nowrap;
 }
 
 .search-form {
@@ -53,7 +55,7 @@ body {
     color: #7357C8;
 }
 
-/* DROPDOWN KATEGORI */
+
 .dropdown-kategori {
     position: relative;
 }
@@ -66,6 +68,9 @@ body {
     background-color: white;
     min-width: 180px;
     box-shadow: 0 2px 8px rgba(41, 36, 92, 0.15);
+    list-style: none;
+    padding: 0;
+    margin: 0;
     z-index: 10;
 }
 
@@ -93,13 +98,16 @@ body {
     background-color: white;
     min-width: 180px;
     box-shadow: 0 2px 8px rgba(41, 36, 92, 0.15);
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
 .dropdown-menu-custom .has-submenu:hover .sub-dropdown-menu {
     display: block;
 }
 
-/* SEARCH HISTORY */
+
 .search-history {
     display: none;
     position: absolute;
@@ -123,7 +131,7 @@ body {
     padding: 25px;
 }
 
-/* CONTAINER PRODUK */
+
 .produk-container {
     display: flex;
     gap: 60px;
@@ -144,7 +152,7 @@ body {
     padding-left: 30px;
 }
 
-/* INFORMASI PRODUK */
+
 .judul {
     font-size: 50px;
     font-weight: bold;
@@ -176,7 +184,7 @@ body {
     color: #29245C;
 }
 
-/* PILIHAN Warna */
+
 .pilihan-warna {
     margin-top: 36px;
 }
@@ -205,7 +213,7 @@ body {
     padding: 15px 90px;
 }
 
-/* PILIHAN KAPASITAS */
+
 .pilihan-kapasitas {
     margin-top: 20px;
 }
@@ -248,7 +256,7 @@ body {
     background-color: #F1EEFA;
 }
 
-/* RESPONSIVE */
+
 @media screen and (max-width: 768px) {
     .produk-container {
         flex-direction: column;
@@ -274,7 +282,7 @@ body {
     }
 }
 
-/* SPESIFIKASI PRODUK */
+
 .spesifikasi-produk {
     margin-top: 18px;
     padding: 18px;
@@ -324,14 +332,14 @@ body {
     line-height: 1.5;
 }
 
-/* RESPONSIVE */
+
 @media screen and (max-width: 768px) {
     .spesifikasi-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* TOMBOL PEMBELIAN */
+
 .tombol-pembelian {
     display: flex;
     gap: 12px;
