@@ -1,71 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
     <title>Gadbox - Home</title>
     <link rel="stylesheet" href="Home.css">
 </head>
 <body>
+    <!-- BAGIAN NAVBAR -->
     <nav class="navbar">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="Home.html">Gadbox</a>
-            <form class="hstack position-relative" role="search" id="searchForm" autocomplete="off">
-                <div class="w-100 position-relative">
-                <input class="form-control w-100" type="search" placeholder="Search" aria-label="Search" id="searchInput"/>
-                <!-- Dropdown untuk History Pencarian -->
-                <ul id="searchHistory" class="list-group position-absolute  shadow-sm" style="display: none; z-index: 1000; top: 100%; left: 0;"></ul>
-                </div>
-            </form>
-            <li class="nav-item" style="display: flex; align-items: center;">
-    <a class="nav-link active" aria-current="page" href="Home.html">Home</a>
-    
-    <!-- Khusus Dropdown Category Utama -->
-    <div class="dropdown-kategori">
-        <a class="nav-link active" aria-current="page" href="#" style="cursor: pointer;">
-            Category ▾
-        </a>
-        
-        <!-- List Menu Dropdown Utama -->
-        <ul class="dropdown-menu-custom">
-            
-            <!-- Kategori 1: Apple (Memiliki Sub-dropdown) -->
-            <li class="sub-dropdown-kategori">
-                <a href="#">iPhone <span style="float: right;">▸</span></a>
-                <!-- Sub-menu Apple -->
-                <ul class="sub-dropdown-menu">
-                    <li><a href="iphone-15-proiphone-15-pro.html">iPhone 15 Pro</a></li>
-                </ul>
-            </li>
+        <a class="navbar-brand" href="Home.html">Gadbox</a>
 
-            <!-- Kategori 2: Samsung (Memiliki Sub-dropdown) -->
-            <li class="sub-dropdown-kategori">
-                <a href="#">Samsung Galaxy <span style="float: right;">▸</span></a>
-                <!-- Sub-menu Samsung -->
-                <ul class="sub-dropdown-menu">
-                    <li><a href="samsung-s26-plusamsung-s26-plus.html">Galaxy S26+</a></li>
-                    <li><a href="samsung-s26-ultrasamsung-s26-ultra.html">Galaxy 26 Ultra</a></li>
-                </ul>
-            </li>
+        <!-- Search Bar + riwayat pencarian -->
+        <form class="search-form" role="search" id="searchForm" autocomplete="off">
+            <input class="search-box" type="search" placeholder="Search" aria-label="Search" id="searchInput"/>
+            <!-- Dropdown untuk History Pencarian -->
+            <ul id="searchHistory" class="search-history"></ul>
+        </form>
 
-            <!-- Kategori 2: Samsung (Memiliki Sub-dropdown) -->
-            <li class="sub-dropdown-kategori">
-                <a href="page-xiaomi-allall-xiaomi-page.html">Xiaomi <span style="float: right;">▸</span></a>
-            </li>
-            
-        </ul>
-    </div>
-        <a class="nav-link active" aria-current="page" href="#">Cart</a>
-        <a class="nav-link active" aria-current="page" href="#">Wishlist</a>
-    </li>
-          <li class="nav-item">
+        <a class="nav-link" href="Home.html">Home</a>
+
+        <!-- Khusus Dropdown Category Utama -->
+        <div class="dropdown-kategori">
+            <a class="nav-link" href="#" style="cursor: pointer;">
+                Category ▾
+            </a>
+
+            <!-- List Menu Dropdown Utama -->
+            <ul class="dropdown-menu-custom">
+
+                <!-- Kategori 1: Apple (Memiliki Sub-dropdown) -->
+                <li class="sub-dropdown-kategori">
+                    <a href="iphone.html">iPhone <span style="float: right;">▸</span></a>
+                    <!-- Sub-menu iPhone -->
+                    <ul class="sub-dropdown-menu">
+                    <li><a href="iphone-11.html">iPhone 11</a></li>
+                    <li><a href="iphone-12.html">iPhone 12</a></li>
+                    <li><a href="iphone-13.html">iPhone 13</a></li>
+                    <li><a href="iphone-14.html">iPhone 14</a></li>
+                    <li><a href="iphone-15.html">iPhone 15</a></li>
+                    <li><a href="iphone-16.html">iPhone 16</a></li>
+                    <li><a href="iphone-16-pro.html">iPhone 16 Pro</a></li>
+                    <li><a href="iphone-17.html">iPhone 17</a></li>
+                    <li><a href="iphone-17-pro.html">iPhone 17 Pro</a></li>
+                    <li><a href="iphone-17-pro-max.html">iPhone 17 Pro Max</a></li>
+                </ul>
+                </li>
+
+                <!-- Kategori 2: Samsung (Memiliki Sub-dropdown) -->
+                <li class="sub-dropdown-kategori">
+                    <a href="samsung.html">Samsung Galaxy <span style="float: right;">▸</span></a>
+                    <!-- Sub-menu Samsung -->
+                    <ul class="sub-dropdown-menu">
+                    <li><a href="galaxy-s21.html">Galaxy S21</a></li>
+                    <li><a href="galaxy-s22.html">Galaxy S22</a></li>
+                    <li><a href="galaxy-s23.html">Galaxy S23</a></li>
+                    <li><a href="galaxy-s24.html">Galaxy S24</a></li>
+                    <li><a href="galaxy-s25.html">Galaxy S25</a></li>
+                    <li><a href="galaxy-s26.html">Galaxy S26</a></li>
+                    <li><a href="galaxy-a54.html">Galaxy A54</a></li>
+                    <li><a href="galaxy-a55.html">Galaxy A55</a></li>
+                    <li><a href="galaxy-a56.html">Galaxy A56</a></li>
+                    <li><a href="galaxy-z-flip-6.html">Galaxy Z Flip 6</a></li>
+                    <li><a href="galaxy-s26-ultra.html">Galaxy S26 Ultra</a></li>
+                </ul>
+                </li>
+
+            </ul>
         </div>
+
+        <a class="nav-link" href="#">Cart</a>
+        <a class="nav-link" href="#">Wishlist</a>
     </nav>
 
-    <div class="card theme-inverse border-0 position-relative">
-    <img src="image/aipong18pro.png" class="card-img" alt="...">
-    
+    <!-- BANNER UTAMA -->
+    <div class="banner">
+    <img src="image/aipong18pro.png" class="card-img" alt="iPhone 17 Pro Max">
+
     <!-- Wadah khusus untuk Teks (Di Atas) -->
     <div class="card-text-wrapper">
         <h4 class="card-title">Kini tersedia.</h4>
@@ -73,78 +84,92 @@
     </div>
 
     <div class="card-btn-wrapper">
-        <!-- Ubah <div> menjadi <a> dan masukkan link tujuan di dalam href -->
-        <a href="iphone-15-proiphone-15-pro.html" class="btn-beli">Beli Sekarang</a>
+        <a href="iphone-17-pro-max.html" class="btn-beli">Beli Sekarang</a>
     </div>
 </div>
+
     <h2 class="container-text">Berbagai Merk Gadget</h2>
 
 <div class="menu-container">
-    <a href="#" class="menu-item">
-        <span class="menu-label">Samsung</span>
-    </a>
-    <a href="#" class="menu-item">
+    <a href="iphone.html" class="menu-item">
         <span class="menu-label">iPhone</span>
     </a>
-    <a href="page-xiaomi-allall-xiaomi-page.html" class="menu-item">
-        <span class="menu-label">Xiaomi</span>
+    <a href="samsung.html" class="menu-item">
+        <span class="menu-label">Samsung</span>
     </a>
-</div>
 </div>
     <h2 class="kategori-title">Produk Populer</h2>
         <div class="kategori-container">
             <div class="kategori-grid">
-                <!-- Baris 1 -->
-                <a href="iphone-15-proiphone-15-pro.html" class="kategori-item">
-                    <img src="image/iphone15pro_white_titanium_HD_tanpa_background.png" alt="iPhone 15 Pro">
-                    <span >iPhone 15 Pro</span>
-                    <p class="span-p">Mulai Rp 21 juta</p>
+                <a href="iphone-15.html" class="kategori-item">
+                    <img src="image/iphone15pro_white_titanium_HD_tanpa_background.png" alt="iPhone 15">
+                    <span>iPhone 15</span>
+                    <p class="span-p">Mulai Rp 19999000</p>
                 </a>
-                <a href="samsung-s26-plusamsung-s26-plus.html" class="kategori-item">
-                    <img src="image/samsung_galaxy_s26_biru_HD_tanpa_background.png" alt="Samsung S26+">
-                    <span>Samsung S26+</span>
-                    <p class="span-p">Mulai Rp 12 juta</p>
+                <a href="iphone-16-pro.html" class="kategori-item">
+                    <img src="image/iphone16pro_HD_tanpa_background.png" alt="iPhone 16 Pro">
+                    <span>iPhone 16 Pro</span>
+                    <p class="span-p">Mulai Rp 23999000</p>
                 </a>
-                <a href="samsung-s26-ultrasamsung-s26-ultra.html" class="kategori-item">
-                    <img src="image/samsung_s26_ultra_hitam_spen_HD_tanpa_background.png" alt="Samsung S26 Ultra">
-                    <span>Samsung S26 Ultra</span>
-                    <p class="span-p">Mulai Rp 25.5 juta</p>
+                <a href="iphone-17-pro.html" class="kategori-item">
+                    <img src="image/aipong17pro-removebg-preview.png" alt="iPhone 17 Pro">
+                    <span>iPhone 17 Pro</span>
+                    <p class="span-p">Mulai Rp 29999000</p>
                 </a>
-                <a href="" class="kategori-item">
-                    <img src="image/Render Smartphone POCO Merah Muda.png" alt="iPhone 16 Pro Max">
-                    <span>Poco F9 Ultra</span>
-                    <p class="span-p">Mulai Rp14 Juta</p>
+                <a href="iphone-17-pro-max.html" class="kategori-item">
+                    <img src="image/aipong17pm-removebg-preview.png" alt="iPhone 17 Pro Max">
+                    <span>iPhone 17 Pro Max</span>
+                    <p class="span-p">Mulai Rp 32999000</p>
                 </a>
-                <!-- Baris 2 -->
-                <a href="" class="kategori-item">
-                    <img src="image/xiaomi_17T_depan_belakang-removebg-preview.png" alt="Xiaomi 17T">
-                    <span>Xiaomi 17T</span>
-                    <p class="span-p">Mulai Rp 8.9 Juta</p>
+                <a href="iphone-14.html" class="kategori-item">
+                    <img src="image/iphone14pro_depan_belakang.png" alt="iPhone 14">
+                    <span>iPhone 14</span>
+                    <p class="span-p">Mulai Rp 14999000</p>
                 </a>
-                <a href="" class="kategori-item">
-                    <img class="img-kategori" src="image/xiaomi_17_ultra_depan_belakang-removebg-preview.png" alt="Xiaomi 17 Ultra">
-                    <span>Xiaomi 17 Ultra</span>
-                    <p class="span-p">Mulai Rp 19.9 juta</p>
+                <a href="galaxy-s26.html" class="kategori-item">
+                    <img src="image/samsung_galaxy_s26_biru_HD_tanpa_background.png" alt="Galaxy S26">
+                    <span>Galaxy S26</span>
+                    <p class="span-p">Mulai Rp 21999000</p>
                 </a>
-                <a href="" class="kategori-item">
-                    <img class="img-kategori" src="image/xiaomi_17_depan_belakang-removebg-preview.png" alt="Xiaomi 17">
-                    <span>Xiaomi 17</span>
-                    <p class="span-p">Mulai Rp 27.5 juta</p>
+                <a href="galaxy-s26-ultra.html" class="kategori-item">
+                    <img src="image/samsung_s26_ultra_hitam_spen_HD_tanpa_background.png" alt="Galaxy S26 Ultra">
+                    <span>Galaxy S26 Ultra</span>
+                    <p class="span-p">Mulai Rp 24999000</p>
                 </a>
-                <a href="" class="kategori-item">
-                    <img src="image/Xiaomi_17T_Pro-removebg-preview.png" alt="Xiaomi 17 Pro">
-                    <span>Xiaomi 17 Pro</span>
-                    <p class="span-p">Mulai Rp 11.9 juta</p>
+                <a href="galaxy-z-flip-6.html" class="kategori-item">
+                    <img src="image/galaxy-z-flip-6_utama.png" alt="Galaxy Z Flip 6">
+                    <span>Galaxy Z Flip 6</span>
+                    <p class="span-p">Mulai Rp 16999000</p>
                 </a>
             </div>
         </div>
-        
-<script>
-    // 1. Daftar URL Tujuan
+
+    <script>
+    // 1. Daftar URL Tujuan (GANTI: tiap nambah page produk, tambahin di sini)
     const routes = {
-        "iphone 15 pro": "iphone-15-proiphone-15-pro.html",
-        "samsung s26+": "samsung-s26-plusamsung-s26-plus.html",
-        "samsung s26 ultra": "samsung-s26-ultrasamsung-s26-ultra.html"
+        "galaxy a54": "galaxy-a54.html",
+        "galaxy a55": "galaxy-a55.html",
+        "galaxy a56": "galaxy-a56.html",
+        "galaxy s21": "galaxy-s21.html",
+        "galaxy s22": "galaxy-s22.html",
+        "galaxy s23": "galaxy-s23.html",
+        "galaxy s24": "galaxy-s24.html",
+        "galaxy s25": "galaxy-s25.html",
+        "galaxy s26": "galaxy-s26.html",
+        "galaxy s26 ultra": "galaxy-s26-ultra.html",
+        "galaxy z flip 6": "galaxy-z-flip-6.html",
+        "iphone": "iphone.html",
+        "iphone 11": "iphone-11.html",
+        "iphone 12": "iphone-12.html",
+        "iphone 13": "iphone-13.html",
+        "iphone 14": "iphone-14.html",
+        "iphone 15": "iphone-15.html",
+        "iphone 16": "iphone-16.html",
+        "iphone 16 pro": "iphone-16-pro.html",
+        "iphone 17": "iphone-17.html",
+        "iphone 17 pro": "iphone-17-pro.html",
+        "iphone 17 pro max": "iphone-17-pro-max.html",
+        "samsung": "samsung.html"
     };
 
     const form = document.getElementById('searchForm');
@@ -171,31 +196,33 @@
         let history = JSON.parse(localStorage.getItem('history')) || [];
         if (history.length) {
             historyBox.style.display = 'block';
-            historyBox.innerHTML = history.map(k => 
-                `<li class="list-group-item list-group-item-action" style="cursor:pointer" onclick="doSearch('${k}')">🕒 ${k}</li>`
+            historyBox.innerHTML = history.map(k =>
+                `<li class="history-item" onclick="doSearch('${k}')">🕒 ${k}</li>`
             ).join('');
         }
     };
 
     // 4. Jalankan Pencarian saat tombol Enter/Cari ditekan
-    form.onsubmit = (e) => { 
-        e.preventDefault(); 
-        doSearch(input.value); 
+    form.onsubmit = (e) => {
+        e.preventDefault();
+        doSearch(input.value);
     };
 
     // 5. Sembunyikan History saat mulai mengetik atau klik di luar form
     input.oninput = () => historyBox.style.display = 'none';
-    document.onclick = (e) => { 
-        if (!form.contains(e.target)) historyBox.style.display = 'none'; 
+    document.onclick = (e) => {
+        if (!form.contains(e.target)) historyBox.style.display = 'none';
     };
+    </script>
 
-    // 6. Cek Status Login Pelanggan
+    <!-- 6. Cek Status Login Pelanggan -->
+    <script>
     const savedUser = JSON.parse(localStorage.getItem('gadbox_customer') || sessionStorage.getItem('gadbox_customer') || 'null');
     const navAuth = document.getElementById('navAuth');
     if (savedUser && navAuth) {
         navAuth.textContent = `👤 ${savedUser.name || 'Profil'}`;
         navAuth.title = `Login sebagai ${savedUser.email}`;
     }
-</script>
+    </script>
 </body>
 </html>

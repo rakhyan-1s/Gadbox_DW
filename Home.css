@@ -349,3 +349,59 @@ body {
     font-size: 14px;
     color: #555;
 }
+/* ================= NAVBAR BARU (pelengkap, biar ga dependen ke Bootstrap) ================= */
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 25px;
+}
+
+.search-form {
+    position: relative;
+    flex-grow: 1;
+    max-width: 600px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 10px 18px;
+    background-color: white;
+    border: 1px solid #ced4da;
+    border-radius: 20px;
+    color: black;
+}
+
+.search-box:focus {
+    border-color: black;
+    outline: none;
+}
+
+/* --- TAMPILAN ITEM HISTORY PENCARIAN (LIST) --- */
+.history-item {
+    font-size: 1.1rem;
+    padding: 12px 20px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* ================= BANNER UTAMA (pengganti utility Bootstrap) ================= */
+.banner {
+    position: relative;
+    margin: auto;
+}
+
+.banner .card-img {
+    width: 100%;
+    display: block;
+}
