@@ -1,153 +1,122 @@
-/* --- NAVBAR --- */
-body {
-    background-color: rgb(228, 228, 228);
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
 }
 
+a:focus,
+a:focus-visible,
+a:active,
+button:focus,
+button:focus-visible,
+button:active {
+    outline: none;
+    box-shadow: none;
+}
+
+body {
+    background-color: rgb(228, 228, 228);
+    color: #29245C;
+}
 .navbar {
     display: flex;
     align-items: center;
     gap: 20px;
-    background-color: white;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     padding: 10px 25px;
+    background-color: white;
+    border-bottom: 1px solid #e5e5e5;
 }
 
 .navbar-brand {
-    color: black;
     font-size: 40px;
-    font-weight: bolder;
+    font-weight: bold;
+    color: #29245C;
     text-decoration: none;
+    line-height: 1;
+    white-space: nowrap;
 }
 
-/* --- SEARCH BAR --- */
+
 .search-form {
     position: relative;
-    flex-grow: 1;
-    max-width: 600px;
+    flex: 1;
 }
 
 .search-box {
     width: 100%;
-    padding: 10px 18px;
-    background-color: white;
-    border: 1px solid #ced4da;
-    border-radius: 20px;
-    color: black;
-}
-
-.search-box:focus {
-    border-color: black;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
     outline: none;
 }
 
+.search-box:focus {
+    border-color: #7357C8;
+}
+
 .nav-link {
-    color: black;
     text-decoration: none;
+    color: #29245C;
     font-size: 16px;
 }
 
 .nav-link:hover {
-    transform: scale(1.02);
-    transition: 0.2s ease-in-out;
+    color: #7357C8;
 }
 
-/* --- WADAH DROPDOWN KATEGORI --- */
 .dropdown-kategori {
     position: relative;
-    display: inline-block;
-    width: max-content;
-    padding: 0;
-    margin: 0;
 }
 
-/* --- KOTAK MENU DROPDOWN UTAMA --- */
 .dropdown-menu-custom {
+    display: none;
     position: absolute;
     top: 100%;
     left: 0;
-    margin-top: 10px;
-    background-color: #ffffff;
-    min-width: 200px;
-    border-radius: 8px;
-    padding: 10px 0;
+    background-color: white;
+    min-width: 180px;
+    box-shadow: 0 2px 8px rgba(41, 36, 92, 0.15);
     list-style: none;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(15px);
-    transition: all 0.3s ease-in-out;
-    z-index: 1050;
-
-    /* Mematikan interaksi saat menu disembunyikan */
-    pointer-events: none;
-}
-
-/* --- MEMUNCULKAN DROPDOWN SAAT DI-HOVER --- */
-.dropdown-kategori:hover .dropdown-menu-custom {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-
-    /* Mengaktifkan kembali interaksi saat menu muncul */
-    pointer-events: auto;
-}
-
-/* --- GAYA TEKS DI DALAM DROPDOWN --- */
-.dropdown-menu-custom li a {
-    display: block;
-    padding: 10px 20px;
-    color: #333333;
-    text-decoration: none;
-    font-size: 15px;
-    text-align: left;
-    transition: all 0.2s ease;
-}
-
-/* --- EFEK SAAT LIST MENU DISENTUH KURSOR --- */
-.dropdown-menu-custom li a:hover {
-    background-color: #f8f9fa;
-    color: #000000;
-    font-weight: bold;
-    padding-left: 25px;
-}
-
-/* --- KOTAK SUB-MENU DROPDOWN (MUNCUL DI BAWAH) --- */
-.sub-dropdown-menu {
-    position: relative;
-    top: 0;
-    left: 0;
-    background-color: #f8f9fa;
-    width: 100%;
     padding: 0;
     margin: 0;
+    z-index: 10;
+}
+
+.dropdown-kategori:hover .dropdown-menu-custom {
+    display: block;
+}
+
+.dropdown-menu-custom a {
+    display: block;
+    padding: 10px 15px;
+    color: #29245C;
+    text-decoration: none;
+}
+
+.dropdown-menu-custom a:hover {
+    background-color: #F1EEFA;
+    color: #7357C8;
+}
+
+.sub-dropdown-menu {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    background-color: white;
+    min-width: 180px;
+    box-shadow: 0 2px 8px rgba(41, 36, 92, 0.15);
     list-style: none;
-    box-shadow: none;
-
-    /* Menggunakan max-height untuk efek animasi meluncur ke bawah */
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.6s ease-in-out;
+    padding: 0;
+    margin: 0;
 }
 
-/* --- MEMUNCULKAN SUB-MENU SAAT DI-HOVER --- */
-.sub-dropdown-kategori:hover .sub-dropdown-menu {
-    max-height: 400px;
-    padding: 5px 0;
-    opacity: 1;
-    visibility: visible;
+.dropdown-menu-custom .has-submenu:hover .sub-dropdown-menu {
+    display: block;
 }
 
-/* --- GAYA TEKS DI DALAM SUB-MENU --- */
-.sub-dropdown-menu li a {
-    padding: 8px 20px 8px 35px;
-    font-size: 14px;
-    color: #555;
-}
 
-/* --- WADAH HISTORY PENCARIAN --- */
 .search-history {
     display: none;
     position: absolute;
@@ -158,14 +127,13 @@ body {
     background-color: #ffffff;
     border-radius: 8px;
     border: 1px solid #ddd;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     margin-top: 8px;
     padding: 0;
     list-style: none;
     overflow: hidden;
 }
 
-/* --- TAMPILAN ITEM HISTORY PENCARIAN (LIST) --- */
 .history-item {
     font-size: 17px;
     padding: 12px 20px;
@@ -175,17 +143,15 @@ body {
     transition: background-color 0.2s ease-in-out;
 }
 
-/* Menghilangkan garis pemisah di item paling bawah */
 .history-item:last-child {
     border-bottom: none;
 }
 
-/* Efek saat kursor diarahkan ke history (Hover) */
 .history-item:hover {
     background-color: #f8f9fa;
 }
 
-/* --- JUDUL KATALOG --- */
+
 .container-text {
     margin: 43px;
     font-size: 30px;
@@ -193,7 +159,7 @@ body {
     color: #000000;
 }
 
-/* --- KOTAK KATALOG --- */
+
 .kategori-container {
     background-color: #ffffff;
     border-radius: 20px;
@@ -201,7 +167,7 @@ body {
     margin: 37px;
 }
 
-/* --- GRID PRODUK (4 kolom rata) --- */
+
 .kategori-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -209,7 +175,7 @@ body {
     margin: 20px;
 }
 
-/* --- KARTU PRODUK --- */
+
 .kategori-item {
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
     border-radius: 12px;
@@ -234,14 +200,14 @@ body {
     cursor: pointer;
 }
 
-/* --- NAMA PRODUK --- */
+
 .span-p-merk {
     font-size: 20px;
     font-weight: bolder;
     color: #000000;
 }
 
-/* --- HARGA PRODUK --- */
+
 .span-p-harga {
     font-size: 13px;
     margin: auto;
