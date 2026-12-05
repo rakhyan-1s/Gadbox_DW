@@ -11,15 +11,9 @@ function formatRupiah(angka) {
 
 tombol.forEach(btn => {
     btn.addEventListener('click', function() {
-
-        // Ubah tombol aktif
         tombol.forEach(item => item.classList.remove('active'));
         this.classList.add('active');
-
-        // Ambil harga dari HTML
         const total = Number(this.dataset.harga);
-
-        // Tampilkan harga dan cicilan
         document.getElementById('harga').textContent =
             formatRupiah(total);
 
@@ -27,8 +21,6 @@ tombol.forEach(btn => {
             formatRupiah(Math.round(total / 24)) + '/bln. untuk 24 bln.*';
     });
 });
-
-// Tampilkan harga awal
 if (tombol.length > 0) {
     tombol[0].click();
 }
@@ -115,21 +107,13 @@ if (form && input && historyBox) {
         }
     });
 }
-
-// GANTI GAMBAR BERDASARKAN WARNA
 const tombolWarna = document.querySelectorAll(".btn-warna");
 const gambarProduk = document.getElementById("gambar-produk");
 
 tombolWarna.forEach(function (tombol) {
     tombol.addEventListener("click", function () {
-
-        // Mengambil lokasi gambar dari tombol
         const gambarBaru = tombol.getAttribute("data-gambar");
-
-        // Mengganti gambar produk
         gambarProduk.src = gambarBaru;
-
-        // Mengganti warna tombol aktif
         tombolWarna.forEach(function (btn) {
             btn.classList.remove("active");
         });
