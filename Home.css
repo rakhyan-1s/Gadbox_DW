@@ -41,6 +41,7 @@ body {
 .nav-link {
     text-align: center;
     margin: 15px;
+    color: black;
     
 }
 .nav-link:hover {
@@ -190,7 +191,7 @@ body {
         }
 
         .kategori-item {
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
             border-radius: 12px;
             padding: 20px 2px;
             text-align: center;
@@ -198,6 +199,10 @@ body {
             flex-direction: column;
             align-items: center;
             gap: 20px;
+        }
+
+        .img-product {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
         }
         .kategori-item img {
             width: 105px;

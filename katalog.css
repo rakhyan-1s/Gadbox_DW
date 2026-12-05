@@ -1,4 +1,8 @@
 /* --- NAVBAR --- */
+body {
+    background-color: rgb(228, 228, 228);
+}
+
 .navbar {
     display: flex;
     align-items: center;
@@ -207,7 +211,7 @@
 
 /* --- KARTU PRODUK --- */
 .kategori-item {
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
     border-radius: 12px;
     padding: 20px 2px;
     text-align: center;
