@@ -1,0 +1,407 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Biar ga muncul buletan abu-abu pas link/tombol dipencet */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus,
+a:focus-visible,
+a:active,
+button:focus,
+button:focus-visible,
+button:active {
+    outline: none;
+    box-shadow: none;
+}
+
+body {
+    background-color: #F1EFF6;
+    color: #29245C;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR (sama kayak produk.css) */
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 25px;
+    background-color: white;
+}
+
+.navbar-brand {
+    font-size: 40px;
+    font-weight: bold;
+    color: #29245C;
+    text-decoration: none;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.search-form {
+    flex: 1;
+}
+
+.search-box {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+.search-box:focus {
+    border-color: #7357C8;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #29245C;
+    font-size: 16px;
+}
+
+.nav-link:hover {
+    color: #7357C8;
+}
+
+/* DROPDOWN KATEGORI */
+.dropdown-kategori {
+    position: relative;
+}
+
+.dropdown-menu-custom {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    min-width: 180px;
+    box-shadow: 0 2px 8px rgba(41, 36, 92, 0.15);
+    z-index: 10;
+}
+
+.dropdown-kategori:hover .dropdown-menu-custom {
+    display: block;
+}
+
+.dropdown-menu-custom a {
+    display: block;
+    padding: 10px 15px;
+    color: #29245C;
+    text-decoration: none;
+}
+
+.dropdown-menu-custom a:hover {
+    background-color: #F1EEFA;
+    color: #7357C8;
+}
+
+/* SEARCH HISTORY */
+.search-history {
+    display: none;
+    position: absolute;
+    background-color: white;
+    width: 100%;
+    z-index: 20;
+    box-shadow: 0 2px 8px rgba(41, 36, 92, 0.15);
+}
+
+.search-history.active {
+    display: block;
+}
+
+/* ================= KONTEN UTAMA CHECKOUT ================= */
+.bayar-container {
+    display: flex;
+    gap: 24px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 32px 40px;
+    align-items: flex-start;
+}
+
+.bayar-kiri {
+    width: 62%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.bayar-kanan {
+    width: 38%;
+}
+
+/* --- KARTU PUTIH --- */
+.kartu {
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    padding: 24px;
+}
+
+.kartu-judul {
+    font-size: 24px;
+    color: #29245C;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+/* --- BARIS DATA PENGIRIMAN --- */
+.baris-data {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.baris-data .label {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.baris-data .nilai {
+    color: #666;
+}
+
+/* --- PILIHAN METODE PEMBAYARAN (2x2) --- */
+.metode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.metode-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+    padding: 14px;
+    background-color: white;
+    border: 1px solid #D1D5DB;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+.metode-item:hover {
+    border-color: #7357C8;
+}
+
+/* Kartu yang dipilih: border ungu + bayangan tipis */
+.metode-item.active {
+    border: 2px solid #7357C8;
+    box-shadow: 0 2px 8px rgba(115, 87, 200, 0.15);
+}
+
+/* Bulatan radio di kiri */
+.radio {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    border: 2px solid #D1D5DB;
+    border-radius: 50%;
+}
+
+/* Radio yang dipilih: penuh ungu dengan titik putih di tengah */
+.metode-item.active .radio {
+    border-color: #7357C8;
+    background-color: #7357C8;
+    position: relative;
+}
+
+.metode-item.active .radio::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    border-radius: 50%;
+}
+
+.metode-teks {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.metode-nama {
+    font-size: 16px;
+    font-weight: bold;
+    color: #29245C;
+}
+
+.metode-ket {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* --- LINK KEMBALI --- */
+.kembali {
+    display: inline-block;
+    margin-top: 18px;
+    color: #7357C8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.kembali:hover {
+    color: #29245C;
+}
+
+/* ================= RINGKASAN PESANAN ================= */
+.ringkasan {
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Kepala ungu gelap */
+.ringkasan-header {
+    background-color: #29245C;
+    padding: 18px 24px;
+}
+
+.ringkasan-header h2 {
+    color: white;
+    font-size: 20px;
+}
+
+.ringkasan-isi {
+    padding: 24px;
+}
+
+/* --- ITEM PRODUK --- */
+.item-produk {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.item-produk img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    background-color: #F3F4F6;
+    border-radius: 10px;
+    padding: 6px;
+    flex-shrink: 0;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-nama {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.item-ket {
+    font-size: 14px;
+    color: #666;
+}
+
+.item-harga {
+    text-align: right;
+}
+
+.item-harga-angka {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.item-jumlah {
+    font-size: 14px;
+    color: #666;
+}
+
+/* --- BARIS SUBTOTAL & ONGKIR --- */
+.ringkasan-baris {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+/* --- KOTAK TOTAL (lavender) --- */
+.total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #F1EEFA;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+    margin-bottom: 18px;
+}
+
+.total-box p:first-child {
+    font-weight: bold;
+}
+
+.total-box p:last-child {
+    font-size: 22px;
+    font-weight: bold;
+    color: #7357C8;
+}
+
+/* --- TOMBOL BAYAR --- */
+.btn-bayar {
+    width: 100%;
+    padding: 16px 10px;
+    border: none;
+    border-radius: 12px;
+    background-color: #7357C8;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+}
+
+.btn-bayar:hover {
+    background-color: #29245C;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    text-align: center;
+    padding: 18px;
+    background-color: #FAF8FE;
+    color: #666;
+    font-size: 14px;
+    margin-top: 30px;
+}
+
+/* ================= RESPONSIVE (layar HP: susun ke bawah) ================= */
+@media screen and (max-width: 768px) {
+    .bayar-container {
+        flex-direction: column;
+        padding: 20px 16px;
+    }
+
+    .bayar-kiri,
+    .bayar-kanan {
+        width: 100%;
+    }
+
+    .metode-grid {
+        grid-template-columns: 1fr;
+    }
+}

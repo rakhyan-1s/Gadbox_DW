@@ -121,3 +121,42 @@ tombolWarna.forEach(function (tombol) {
         tombol.classList.add("active");
     });
 });
+/* =========================
+   SIMPAN PESANAN & ARAHKAN KE HALAMAN PEMBAYARAN
+   (pas tombol "Beli Sekarang" dipencet, data pesanan disimpan
+   dulu ke localStorage, lalu halaman pembayaran membacanya)
+========================= */
+
+const tombolBeli = document.querySelector('.btn-beli');
+
+if (tombolBeli) {
+    tombolBeli.addEventListener('click', function() {
+
+        // Ambil data dari page produk
+        const judulEl = document.getElementById('judul');
+        const gambarEl = document.getElementById('gambar-produk');
+        const kapasitasAktif = document.querySelector('.btn-kapasitas.active');
+        const warnaAktif = document.querySelector('.btn-warna.active');
+
+        // Kapasitas -> teks ("256" jadi "256 GB", "1024" jadi "1 TB")
+        let kapasitasTeks = '';
+        if (kapasitasAktif) {
+            const kap = Number(kapasitasAktif.dataset.kapasitas);
+            kapasitasTeks = (kap >= 1024 ? (kap / 1024) + ' TB' : kap + ' GB');
+        }
+
+        // Harga ikut kapasitas yang dipilih
+        const hargaDipilih = kapasitasAktif ? Number(kapasitasAktif.dataset.harga) : 0;
+
+        const pesanan = {
+            nama: judulEl ? judulEl.textContent.trim() : 'Produk',
+            kapasitas: kapasitasTeks,
+            warna: warnaAktif ? warnaAktif.getAttribute('title') : '',
+            harga: hargaDipilih,
+            gambar: gambarEl ? gambarEl.getAttribute('src') : ''
+        };
+
+        // Simpan, lalu biarkan link jalan sendiri ke pembayaran.html
+        localStorage.setItem('gadbox_order', JSON.stringify(pesanan));
+    });
+} 

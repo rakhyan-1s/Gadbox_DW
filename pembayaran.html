@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadbox - Pembayaran</title>
+    <link rel="stylesheet" href="bayar.css">
+</head>
+<body>
+    <!-- BAGIAN NAVBAR (sama kayak page produk) -->
+    <nav class="navbar">
+        <a class="navbar-brand" href="Home.html">Gadbox</a>
+
+        <!-- Search Bar + riwayat pencarian -->
+        <form class="search-form" role="search" id="searchForm" autocomplete="off">
+            <input class="search-box" type="search" placeholder="Search" aria-label="Search" id="searchInput"/>
+            <!-- Dropdown untuk History Pencarian -->
+            <ul id="searchHistory" class="search-history"></ul>
+        </form>
+
+        <a class="nav-link" href="Home.html">Home</a>
+
+        <!-- Khusus Dropdown Category Utama -->
+        <div class="dropdown-kategori">
+            <a class="nav-link" style="cursor: pointer"> Category ▾ </a>
+
+            <!-- List Menu Dropdown Utama -->
+            <ul class="dropdown-menu-custom">
+                <li><a href="iphone.html">iPhone</a></li>
+                <li><a href="samsung.html">Samsung Galaxy</a></li>
+            </ul>
+        </div>
+
+        <a class="nav-link" href="#">Cart</a>
+        <a class="nav-link" href="#">Wishlist</a>
+    </nav>
+
+    <!-- BAGIAN UTAMA CHECKOUT -->
+    <main class="bayar-container">
+
+        <!-- KOLOM KIRI: PENGIRIMAN + METODE BAYAR -->
+        <div class="bayar-kiri">
+
+            <!-- Kartu Informasi Pengiriman -->
+            <div class="kartu">
+                <h2 class="kartu-judul">Informasi Pengiriman</h2>
+
+                <div class="baris-data">
+                    <p class="label">Nama Penerima :</p>
+                    <p class="nilai">Budi Santoso</p>
+                </div>
+
+                <div class="baris-data">
+                    <p class="label">Alamat :</p>
+                    <p class="nilai">Jl. Melati No. 123, Jakarta Pusat, DKI Jakarta 10110</p>
+                </div>
+
+                <div class="baris-data">
+                    <p class="label">No. HP :</p>
+                    <p class="nilai">0812-3456-7890</p>
+                </div>
+            </div>
+
+            <!-- Kartu Metode Pembayaran -->
+            <div class="kartu">
+                <h2 class="kartu-judul">Metode Pembayaran</h2>
+
+                <div class="metode-grid">
+                    <button type="button" class="metode-item active" data-metode="Transfer Bank">
+                        <span class="radio"></span>
+                        <span class="metode-teks">
+                            <span class="metode-nama">Transfer Bank</span>
+                            <span class="metode-ket">Transfer melalui bank pilihan Anda</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="metode-item" data-metode="Virtual Account">
+                        <span class="radio"></span>
+                        <span class="metode-teks">
+                            <span class="metode-nama">Virtual Account</span>
+                            <span class="metode-ket">Bayar dengan VA (BCA, BNI, BRI, dll)</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="metode-item" data-metode="QRIS">
+                        <span class="radio"></span>
+                        <span class="metode-teks">
+                            <span class="metode-nama">QRIS</span>
+                            <span class="metode-ket">Scan QR untuk pembayaran</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="metode-item" data-metode="E-Wallet">
+                        <span class="radio"></span>
+                        <span class="metode-teks">
+                            <span class="metode-nama">E-Wallet</span>
+                            <span class="metode-ket">GoPay, OVO, DANA, ShopeePay, dll</span>
+                        </span>
+                    </button>
+                </div>
+
+                <a class="kembali" href="#" onclick="history.back(); return false;">‹ Kembali ke Pengiriman</a>
+            </div>
+        </div>
+
+        <!-- KOLOM KANAN: RINGKASAN PESANAN -->
+        <div class="bayar-kanan">
+            <div class="kartu ringkasan">
+                <div class="ringkasan-header">
+                    <h2>Ringkasan Pesanan</h2>
+                </div>
+
+                <div class="ringkasan-isi">
+                    <!-- Item produk (diisi otomatis dari page produk) -->
+                    <div class="item-produk">
+                        <img id="pesanan-gambar" src="image/aipong17pro-removebg-preview.png" alt="Produk">
+                        <div class="item-info">
+                            <p class="item-nama" id="pesanan-nama">iPhone 17 Pro</p>
+                            <p class="item-ket" id="pesanan-ket">256 GB | Cosmic Orange</p>
+                        </div>
+                        <div class="item-harga">
+                            <p class="item-harga-angka" id="pesanan-harga">Rp 29.999.000</p>
+                            <p class="item-jumlah">× 1</p>
+                        </div>
+                    </div>
+
+                    <div class="ringkasan-baris">
+                        <p>Subtotal</p>
+                        <p id="ringkasan-subtotal">Rp 29.999.000</p>
+                    </div>
+
+                    <div class="ringkasan-baris">
+                        <p>Ongkos Kirim</p>
+                        <p id="ringkasan-ongkir">Rp 25.000</p>
+                    </div>
+
+                    <div class="total-box">
+                        <p>Total Pembayaran</p>
+                        <p id="ringkasan-total">Rp 30.024.000</p>
+                    </div>
+
+                    <button type="button" class="btn-bayar" id="btn-bayar">Bayar Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Gadbox. All rights reserved.</p>
+    </footer>
+
+    <script>
+    // 1. Ambil data pesanan yang disimpan pas tombol "Beli Sekarang" dipencet di page produk
+    const order = JSON.parse(localStorage.getItem('gadbox_order')) || {
+        // Data cadangan kalau page ini dibuka langsung (tanpa lewat page produk)
+        nama: 'iPhone 17 Pro',
+        kapasitas: '256 GB',
+        warna: 'Cosmic Orange',
+        harga: 29999000,
+        gambar: 'image/aipong17pro-removebg-preview.png'
+    };
+
+    function formatRupiah(angka) {
+        return 'Rp ' + angka.toLocaleString('id-ID');
+    }
+
+    // 2. Isi ringkasan pesanan dari data pesanan
+    const ongkir = 25000;
+    const total = order.harga + ongkir;
+
+    document.getElementById('pesanan-gambar').src = order.gambar;
+    document.getElementById('pesanan-nama').textContent = order.nama;
+    document.getElementById('pesanan-ket').textContent = order.kapasitas + (order.warna ? ' | ' + order.warna : '');
+    document.getElementById('pesanan-harga').textContent = formatRupiah(order.harga);
+    document.getElementById('ringkasan-subtotal').textContent = formatRupiah(order.harga);
+    document.getElementById('ringkasan-ongkir').textContent = formatRupiah(ongkir);
+    document.getElementById('ringkasan-total').textContent = formatRupiah(total);
+
+    // 3. Pilih metode pembayaran (klik kartu -> jadi aktif)
+    const metodeItems = document.querySelectorAll('.metode-item');
+
+    metodeItems.forEach(item => {
+        item.addEventListener('click', function() {
+            metodeItems.forEach(i => i.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // 4. Tombol Bayar Sekarang
+    document.getElementById('btn-bayar').addEventListener('click', function() {
+        const metode = document.querySelector('.metode-item.active .metode-nama').textContent;
+        alert(
+            'Pembayaran berhasil!\n\n' +
+            'Produk   : ' + order.nama + '\n' +
+            'Metode   : ' + metode + '\n' +
+            'Total    : ' + formatRupiah(total) + '\n\n' +
+            'Terima kasih sudah berbelanja di Gadbox.'
+        );
+
+        // Pesanan selesai, hapus data pesanan lalu balik ke Home
+        localStorage.removeItem('gadbox_order');
+        window.location.href = 'Home.html';
+    });
+    </script>
+
+    <!-- SCRIPT SEARCH BAR (sama kayak page lain) -->
+    <script>
+    const routes = {
+        "galaxy a54": "galaxy-a54.html",
+        "galaxy a55": "galaxy-a55.html",
+        "galaxy a56": "galaxy-a56.html",
+        "galaxy s21": "galaxy-s21.html",
+        "galaxy s22": "galaxy-s22.html",
+        "galaxy s23": "galaxy-s23.html",
+        "galaxy s24": "galaxy-s24.html",
+        "galaxy s25": "galaxy-s25.html",
+        "galaxy s26": "galaxy-s26.html",
+        "galaxy s26 ultra": "galaxy-s26-ultra.html",
+        "galaxy z flip 6": "galaxy-z-flip-6.html",
+        "iphone": "iphone.html",
+        "iphone 11": "iphone-11.html",
+        "iphone 12": "iphone-12.html",
+        "iphone 13": "iphone-13.html",
+        "iphone 14": "iphone-14.html",
+        "iphone 15": "iphone-15.html",
+        "iphone 16": "iphone-16.html",
+        "iphone 16 pro": "iphone-16-pro.html",
+        "iphone 17": "iphone-17.html",
+        "iphone 17 pro": "iphone-17-pro.html",
+        "iphone 17 pro max": "iphone-17-pro-max.html",
+        "samsung": "samsung.html"
+    };
+
+    const form = document.getElementById('searchForm');
+    const input = document.getElementById('searchInput');
+    const historyBox = document.getElementById('searchHistory');
+
+    function doSearch(query) {
+        query = query.trim().toLowerCase();
+
+        if (!query) return;
+
+        let history = JSON.parse(localStorage.getItem('history')) || [];
+
+        history = [
+            query,
+            ...history.filter(item => item !== query)
+        ].slice(0, 5);
+
+        localStorage.setItem('history', JSON.stringify(history));
+
+        if (routes[query]) {
+            window.location.href = routes[query];
+        } else {
+            alert('Produk "' + query + '" tidak ditemukan.');
+        }
+    }
+
+    if (form && input && historyBox) {
+
+        input.addEventListener('focus', function() {
+            const history = JSON.parse(localStorage.getItem('history')) || [];
+
+            if (history.length > 0) {
+                historyBox.style.display = 'block';
+
+                historyBox.innerHTML = history.map(item =>
+                    `<li class="history-item" onclick="doSearch('${item}')">
+                        🕒 ${item}
+                    </li>`
+                ).join('');
+            }
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            doSearch(input.value);
+        });
+
+        input.addEventListener('input', function() {
+            historyBox.style.display = 'none';
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!form.contains(e.target)) {
+                historyBox.style.display = 'none';
+            }
+        });
+    }
+    </script>
+</body>
+</html>
