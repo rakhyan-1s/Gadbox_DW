@@ -1,4 +1,21 @@
 let cart = JSON.parse(localStorage.getItem('gadbox_cart')) || [];
+
+    // Contoh isi kalau keranjang masih kosong (biar halaman ga nampilin kosong waktu demo)
+    if (cart.length === 0) {
+        cart = [
+            {
+                kunci: 'iPhone 17 Pro | 256 GB | Cosmic Orange',
+                nama: 'iPhone 17 Pro',
+                kapasitas: '256 GB',
+                warna: 'Cosmic Orange',
+                harga: 29999000,
+                gambar: 'image/aipong17pro-removebg-preview.png',
+                jumlah: 1,
+                dicentang: true
+            }
+        ];
+    }
+
     const listEl = document.getElementById('cart-list');
     const totalEl = document.getElementById('cart-total');
     const pilihSemuaEl = document.getElementById('pilihSemua');
@@ -6,7 +23,13 @@ let cart = JSON.parse(localStorage.getItem('gadbox_cart')) || [];
     function formatRupiah(angka) {
         return 'Rp ' + angka.toLocaleString('id-ID');
     }
+
+    // =========================
+    // 2. GAMBAR DAFTAR ITEM + HITUNG TOTAL
+    // =========================
     function render() {
+
+        // Kalau keranjang kosong beneran
         if (cart.length === 0) {
             listEl.innerHTML = '<p class="cart-kosong">Keranjang Anda masih kosong.<br>Silakan pilih produk favorit Anda dulu.</p>';
             totalEl.textContent = 'Rp 0';
@@ -39,17 +62,27 @@ let cart = JSON.parse(localStorage.getItem('gadbox_cart')) || [];
                 '<button type="button" class="item-hapus" data-index="' + i + '" title="Hapus">🗑</button>' +
             '</div>';
         }).join('');
+
+        // Total = subtotal barang yang dicentang saja
         let total = 0;
         cart.forEach(function(item) {
             if (item.dicentang) total += item.harga * item.jumlah;
         });
         totalEl.textContent = formatRupiah(total);
+
+        // Simpan perubahan (jumlah/centang) ke keranjang
         localStorage.setItem('gadbox_cart', JSON.stringify(cart));
     }
 
     render();
+
+    // =========================
+    // 3. INTERAKSI: + / − / CENTANG / HAPUS SATU
+    // =========================
     listEl.addEventListener('click', function(e) {
         const target = e.target;
+
+        // Tombol + dan −
         if (target.classList.contains('qty-tambah')) {
             cart[Number(target.dataset.index)].jumlah += 1;
             render();
@@ -61,26 +94,38 @@ let cart = JSON.parse(localStorage.getItem('gadbox_cart')) || [];
             if (cart[i].jumlah < 1) cart[i].jumlah = 1;   // minimal 1
             render();
         }
+
+        // Tombol hapus per item
         if (target.classList.contains('item-hapus')) {
             cart.splice(Number(target.dataset.index), 1);
             render();
         }
     });
+
+    // Checkbox per item
     listEl.addEventListener('change', function(e) {
         if (e.target.classList.contains('item-cek')) {
             cart[Number(e.target.dataset.index)].dicentang = e.target.checked;
             render();
         }
     });
+
+    // Checkbox pilih semua
     pilihSemuaEl.addEventListener('change', function() {
         cart.forEach(function(item) { item.dicentang = pilihSemuaEl.checked; });
         render();
     });
+
+    // Tombol hapus produk terpilih
     document.getElementById('btn-hapus').addEventListener('click', function() {
         cart = cart.filter(function(item) { return !item.dicentang; });
         pilihSemuaEl.checked = false;
         render();
     });
+
+    // =========================
+    // 4. LANJUT KE PENGIRIMAN -> buat pesanan dari barang yang dicentang
+    // =========================
     document.getElementById('btn-lanjut').addEventListener('click', function() {
         const terpilih = cart.filter(function(item) { return item.dicentang; });
 
@@ -88,6 +133,8 @@ let cart = JSON.parse(localStorage.getItem('gadbox_cart')) || [];
             alert('Pilih dulu produk yang mau dibayar.');
             return;
         }
+
+        // Pesanan = gabungan barang terpilih (dipisah koma)
         const namaGabungan = terpilih.map(function(item) {
             return item.nama + ' (' + item.kapasitas + ')' + (terpilih.length > 1 ? ' × ' + item.jumlah : '');
         }).join(', ');
@@ -103,9 +150,11 @@ let cart = JSON.parse(localStorage.getItem('gadbox_cart')) || [];
             harga: hargaTotal,
             gambar: terpilih[0].gambar
         };
+
+        // Simpan buat halaman pembayaran, link jalan sendiri ke pembayaran.html
         localStorage.setItem('gadbox_order', JSON.stringify(pesanan));
     });
-    
+
     const routes = {
         "galaxy a54": "galaxy-a54.html",
         "galaxy a55": "galaxy-a55.html",
@@ -188,4 +237,3 @@ let cart = JSON.parse(localStorage.getItem('gadbox_cart')) || [];
             }
         });
     }
-
