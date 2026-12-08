@@ -1,3 +1,8 @@
+
+/* =========================
+   PILIH KAPASITAS DAN HARGA
+========================= */
+
 const tombol = document.querySelectorAll('.btn-kapasitas');
 
 function formatRupiah(angka) {
@@ -6,9 +11,15 @@ function formatRupiah(angka) {
 
 tombol.forEach(btn => {
     btn.addEventListener('click', function() {
+
+        // Ubah tombol aktif
         tombol.forEach(item => item.classList.remove('active'));
         this.classList.add('active');
+
+        // Ambil harga dari HTML
         const total = Number(this.dataset.harga);
+
+        // Tampilkan harga dan cicilan
         document.getElementById('harga').textContent =
             formatRupiah(total);
 
@@ -16,6 +27,8 @@ tombol.forEach(btn => {
             formatRupiah(Math.round(total / 24)) + '/bln. untuk 24 bln.*';
     });
 });
+
+// Tampilkan harga awal
 if (tombol.length > 0) {
     tombol[0].click();
 }
@@ -102,13 +115,21 @@ if (form && input && historyBox) {
         }
     });
 }
+
+// GANTI GAMBAR BERDASARKAN WARNA
 const tombolWarna = document.querySelectorAll(".btn-warna");
 const gambarProduk = document.getElementById("gambar-produk");
 
 tombolWarna.forEach(function (tombol) {
     tombol.addEventListener("click", function () {
+
+        // Mengambil lokasi gambar dari tombol
         const gambarBaru = tombol.getAttribute("data-gambar");
+
+        // Mengganti gambar produk
         gambarProduk.src = gambarBaru;
+
+        // Mengganti warna tombol aktif
         tombolWarna.forEach(function (btn) {
             btn.classList.remove("active");
         });
@@ -116,42 +137,76 @@ tombolWarna.forEach(function (tombol) {
         tombol.classList.add("active");
     });
 });
+
 /* =========================
-   SIMPAN PESANAN & ARAHKAN KE HALAMAN PEMBAYARAN
-   (pas tombol "Beli Sekarang" dipencet, data pesanan disimpan
-   dulu ke localStorage, lalu halaman pembayaran membacanya)
+   AMBIL DATA PRODUK DARI PAGE PRODUK
+   (dipakai bersama oleh tombol Beli Sekarang & Tambah ke Keranjang)
+========================= */
+
+function ambilDataProduk() {
+
+    const judulEl = document.getElementById('judul');
+    const gambarEl = document.getElementById('gambar-produk');
+    const kapasitasAktif = document.querySelector('.btn-kapasitas.active');
+    const warnaAktif = document.querySelector('.btn-warna.active');
+
+    // Kapasitas -> teks ("256" jadi "256 GB", "1024" jadi "1 TB")
+    let kapasitasTeks = '';
+    if (kapasitasAktif) {
+        const kap = Number(kapasitasAktif.dataset.kapasitas);
+        kapasitasTeks = (kap >= 1024 ? (kap / 1024) + ' TB' : kap + ' GB');
+    }
+
+    return {
+        nama: judulEl ? judulEl.textContent.trim() : 'Produk',
+        kapasitas: kapasitasTeks,
+        warna: warnaAktif ? warnaAktif.getAttribute('title') : '',
+        harga: kapasitasAktif ? Number(kapasitasAktif.dataset.harga) : 0,
+        gambar: gambarEl ? gambarEl.getAttribute('src') : ''
+    };
+}
+
+/* =========================
+   BELI SEKARANG -> SIMPAN PESANAN, ARAHKAN KE HALAMAN PEMBAYARAN
 ========================= */
 
 const tombolBeli = document.querySelector('.btn-beli');
 
 if (tombolBeli) {
     tombolBeli.addEventListener('click', function() {
+        // Simpan, lalu biarkan link jalan sendiri ke pembayaran.html
+        localStorage.setItem('gadbox_order', JSON.stringify(ambilDataProduk()));
+    });
+}
 
-        // Ambil data dari page produk
-        const judulEl = document.getElementById('judul');
-        const gambarEl = document.getElementById('gambar-produk');
-        const kapasitasAktif = document.querySelector('.btn-kapasitas.active');
-        const warnaAktif = document.querySelector('.btn-warna.active');
+/* =========================
+   TAMBAH KE KERANJANG -> SIMPAN KE cart, PINDAH KE cart.html
+   (barang yang sama + varian sama digabung, jumlahnya nambah)
+========================= */
 
-        // Kapasitas -> teks ("256" jadi "256 GB", "1024" jadi "1 TB")
-        let kapasitasTeks = '';
-        if (kapasitasAktif) {
-            const kap = Number(kapasitasAktif.dataset.kapasitas);
-            kapasitasTeks = (kap >= 1024 ? (kap / 1024) + ' TB' : kap + ' GB');
+const tombolKeranjang = document.querySelector('.btn-keranjang');
+
+if (tombolKeranjang) {
+    tombolKeranjang.addEventListener('click', function() {
+
+        const barang = ambilDataProduk();
+        const kunci = barang.nama + ' | ' + barang.kapasitas + ' | ' + barang.warna;
+
+        // Ambil isi keranjang yang ada
+        let cart = JSON.parse(localStorage.getItem('gadbox_cart')) || [];
+
+        // Kalau barang + varian sama udah ada, cukup nambah jumlahnya
+        const sudahAda = cart.find(item => item.kunci === kunci);
+
+        if (sudahAda) {
+            sudahAda.jumlah += 1;
+        } else {
+            cart.push({ ...barang, kunci: kunci, jumlah: 1, dicentang: true });
         }
 
-        // Harga ikut kapasitas yang dipilih
-        const hargaDipilih = kapasitasAktif ? Number(kapasitasAktif.dataset.harga) : 0;
+        localStorage.setItem('gadbox_cart', JSON.stringify(cart));
 
-        const pesanan = {
-            nama: judulEl ? judulEl.textContent.trim() : 'Produk',
-            kapasitas: kapasitasTeks,
-            warna: warnaAktif ? warnaAktif.getAttribute('title') : '',
-            harga: hargaDipilih,
-            gambar: gambarEl ? gambarEl.getAttribute('src') : ''
-        };
-
-        // Simpan, lalu biarkan link jalan sendiri ke pembayaran.html
-        localStorage.setItem('gadbox_order', JSON.stringify(pesanan));
+        // Pindah ke halaman keranjang
+        window.location.href = 'cart.html';
     });
-} 
+}
