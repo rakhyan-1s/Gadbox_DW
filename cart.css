@@ -81,6 +81,9 @@ body {
     background-color: white;
     min-width: 180px;
     box-shadow: 0 2px 8px rgba(41, 36, 92, 0.15);
+    list-style: none;
+    padding: 0;
+    margin: 0;
     z-index: 10;
 }
 
@@ -98,6 +101,10 @@ body {
 .dropdown-menu-custom a:hover {
     background-color: #F1EEFA;
     color: #7357C8;
+}
+
+.dropdown-menu-custom .has-submenu:hover {
+    display: block;
 }
 
 
