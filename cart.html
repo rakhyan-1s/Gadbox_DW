@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadbox - Keranjang Belanja</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <a class="navbar-brand" href="Home.html">Gadbox</a>
+
+        
+        <form class="search-form" role="search" id="searchForm" autocomplete="off">
+            <input class="search-box" type="search" placeholder="Search" aria-label="Search" id="searchInput"/>
+            
+            <ul id="searchHistory" class="search-history"></ul>
+        </form>
+
+        <a class="nav-link" href="Home.html">Home</a>
+
+        
+        <div class="dropdown-kategori">
+            <a class="nav-link" style="cursor: pointer"> Category ▾ </a>
+
+            
+            <ul class="dropdown-menu-custom">
+                <li><a href="iphone.html">iPhone</a></li>
+                <li><a href="samsung.html">Samsung Galaxy</a></li>
+            </ul>
+        </div>
+
+        <a class="nav-link" href="cart.html">Cart</a>
+        <a class="nav-link" href="#">Wishlist</a>
+    </nav>
+
+    
+    <main class="cart-container">
+
+        
+        <div class="cart-judul">
+            <h1>Keranjang Belanja</h1>
+            <p>Produk yang Anda pilih</p>
+        </div>
+
+        
+        <div class="cart-kartu">
+
+            
+            <div class="cart-header">
+                <label class="pilih-semua">
+                    <input type="checkbox" id="pilihSemua" checked>
+                    <span>Pilih Semua</span>
+                </label>
+                <span class="kol-produk">Produk</span>
+                <span class="kol-harga">Harga</span>
+                <span class="kol-jumlah">Jumlah</span>
+                <span class="kol-subtotal">Subtotal</span>
+                <span class="kol-aksi">Aksi</span>
+            </div>
+            <div id="cart-list"></div>
+            <div class="cart-footer">
+                <button type="button" class="btn-hapus" id="btn-hapus">🗑 Hapus Produk Terpilih</button>
+
+                <div class="footer-kanan">
+                    <p class="total-teks">Total: <span id="cart-total">Rp 0</span></p>
+                    <a href="pembayaran.html" class="btn-lanjut" id="btn-lanjut">Lanjut ke Pengiriman →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="cart.js"></script>
+</body>
+</html>
