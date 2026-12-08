@@ -1,8 +1,3 @@
-
-/* =========================
-   PILIH KAPASITAS DAN HARGA
-========================= */
-
 const tombol = document.querySelectorAll('.btn-kapasitas');
 
 function formatRupiah(angka) {
