@@ -26,19 +26,19 @@ Berikut merupakan perkembangan pengerjaan website Gadbox, akan terus bertambah s
 - Menambahkan navigasi yang berfungsi.
 - Menyesuaikan tampilan pada Web Browser.
 
-2. Produk Page (02-12-2026)
+### 2. Produk Page (02-12-2026)
 - Membuat tampilan untuk setiap Produk.
 - Menambahkan gambar pada pada setiap produk.
 - Menambahkan link href yang berfungsi.
 - Menyesuaikan tampilan pada Web Browser.
 
-- 3. Category Page (08-12-2026)
+### 3. Category Page (08-12-2026)
 - Membuat tampilan untuk tiap category.
 - Menambahkan gambar pada setiap category hp.
 - Menambahkan navigasi yang berfungsi.
 - Menyesuaikan tampilan pada Web Browser.
 
-  4. Pembayaran Page (08-12-2026)
+### 4. Pembayaran Page (08-12-2026)
 - Membuat tampilan pembayaran.
 - Menambahkan fungsi pada pembayaran.
 - Menambahkan file js.
