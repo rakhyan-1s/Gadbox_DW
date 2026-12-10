@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gadbox - Samsung Galaxy A56 5G</title>
+    <link rel="stylesheet" href="produk.css" />
+  </head>
+  <body>
+    <!-- ========== 1. NAVBAR ========== -->
+    <nav class="navbar">
+      <a class="navbar-brand" href="Home.html">Gadbox</a>
+
+      <form class="search-form" role="search" id="searchForm" autocomplete="off">
+        <input class="search-box" type="search" placeholder="Search" aria-label="Search" id="searchInput" />
+        <ul id="searchHistory" class="search-history"></ul>
+      </form>
+
+      <a class="nav-link" href="Home.html">Home</a>
+
+      <div class="dropdown-kategori">
+        <a class="nav-link" style="cursor: pointer">Category ▾</a>
+
+        <ul class="dropdown-menu-custom">
+          <li class="sub-dropdown-kategori">
+            <a href="iphone.html">iPhone</a>
+          </li>
+          <li class="sub-dropdown-kategori">
+            <a href="samsung.html">Samsung Galaxy</a>
+          </li>
+        </ul>
+      </div>
+
+      <a class="nav-link" href="#">Cart</a>
+      <a class="nav-link" href="#">Wishlist</a>
+    </nav>
+
+    <main class="produk-container">
+      <!-- ========== 2. KIRI: FOTO + SPESIFIKASI ========== -->
+      <div class="produk-kiri">
+        <img
+          id="gambar-produk"
+          src="image/galaxy A56 5G-hitm.png"
+          class="img-main-product"
+          alt="Galaxy A56 5G"
+        />
+
+        <div class="spesifikasi-produk">
+          <h3>Spesifikasi Utama</h3>
+          <div class="spesifikasi-grid">
+            <div class="spesifikasi-item">
+              <img src="icons/layar.svg" alt="Layar" />
+              <div>
+                <h4>Layar</h4>
+                <p>6,7 inci Super AMOLED FHD+, 120Hz</p>
+              </div>
+            </div>
+
+            <div class="spesifikasi-item">
+              <img src="icons/kamera.svg" alt="Kamera" />
+              <div>
+                <h4>Kamera</h4>
+                <p>50 MP + 12 MP + 5 MP</p>
+              </div>
+            </div>
+
+            <div class="spesifikasi-item">
+              <img src="icons/baterai.svg" alt="Baterai" />
+              <div>
+                <h4>Baterai</h4>
+                <p>5.000 mAh, Super Fast Charging 45W</p>
+              </div>
+            </div>
+
+            <div class="spesifikasi-item">
+              <img src="icons/chipset.svg" alt="Chipset" />
+              <div>
+                <h4>Chipset</h4>
+                <p>Exynos 1580 (Octa-Core, 4 nm)</p>
+              </div>
+            </div>
+
+            <div class="spesifikasi-item">
+              <img src="icons/penyimpanan.svg" alt="Penyimpanan" />
+              <div>
+                <h4>Penyimpanan</h4>
+                <p>8/256 GB / 12/256 GB</p>
+              </div>
+            </div>
+
+            <div class="spesifikasi-item">
+              <img src="icons/os.svg" alt="Sistem Operasi" />
+              <div>
+                <h4>Sistem Operasi</h4>
+                <p>Android 15 (One UI 7)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 3. KANAN: INFO PRODUK ========== -->
+      <div class="produk-kanan">
+        <h1 class="judul" id="judul">Galaxy A56 5G</h1>
+        <p class="sku">SKU: SM-A566B</p>
+        <h2 class="harga" id="harga">Rp 5.699.000</h2>
+        <p>atau</p>
+        <p class="cicilan" id="cicilan">Rp 237.458/bln. untuk 24 bln.*</p>
+
+        <!-- ========== 4. PILIH WARNA ========== -->
+        <div class="pilihan-warna">
+          <h3>Pilih Warna</h3>
+
+          <div class="warna-row">
+            <button
+              type="button"
+              class="btn-warna active"
+              data-gambar="image/galaxy A56 5G-hitm.png"
+              style="background-color: #3c3c3f"
+              title="Awesome Graphite"
+            ></button>
+          </div>
+
+          <div class="warna-row">
+            <button
+              type="button"
+              class="btn-warna"
+              data-gambar="image/galaxy A56 5G-abu-abu.png"
+              style="background-color: #d9d9db"
+              title="Awesome Lightgray"
+            ></button>
+          </div>
+
+          <div class="warna-row">
+            <button
+              type="button"
+              class="btn-warna"
+              data-gambar="image/samsung_a56_olive.png"
+              style="background-color: #8a8f6a"
+              title="Awesome Olive"
+            ></button>
+          </div>
+
+          <div class="warna-row">
+            <button
+              type="button"
+              class="btn-warna"
+              data-gambar="image/samsung_a56_pink.png"
+              style="background-color: #e8c1c8"
+              title="Awesome Pink"
+            ></button>
+          </div>
+        </div>
+
+        <!-- ========== 5. PILIH KAPASITAS ========== -->
+        <div class="pilihan-kapasitas">
+          <p class="label-kapasitas">Kapasitas</p>
+          <div class="kapasitas-row">
+            <button type="button" class="btn-subtle btn-kapasitas active" data-kapasitas="8-256" data-harga="5699000">
+              8/256 GB
+            </button>
+            <button type="button" class="btn-subtle btn-kapasitas" data-kapasitas="12-256" data-harga="6399000">
+              12/256 GB
+            </button>
+          </div>
+        </div>
+
+        <!-- ========== 6. TOMBOL PEMBELIAN ========== -->
+        <div class="tombol-pembelian">
+          <a href="cart.html" class="btn-keranjang">Tambah ke Keranjang</a>
+          <a href="pembayaran.html" class="btn-beli">Beli Sekarang</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="produk.js"></script>
+  </body>
+</html>
