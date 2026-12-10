@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gadbox - Samsung Galaxy S25</title>
+    <link rel="stylesheet" href="produk.css" />
+  </head>
+  <body>
+    <!-- ========== 1. NAVBAR ========== -->
+    <nav class="navbar">
+      <a class="navbar-brand" href="Home.html">Gadbox</a>
+
+      <form class="search-form" role="search" id="searchForm" autocomplete="off">
+        <input class="search-box" type="search" placeholder="Search" aria-label="Search" id="searchInput" />
+        <ul id="searchHistory" class="search-history"></ul>
+      </form>
+
+      <a class="nav-link" href="Home.html">Home</a>
+
+      <div class="dropdown-kategori">
+        <a class="nav-link" style="cursor: pointer">Category ▾</a>
+
+        <ul class="dropdown-menu-custom">
+          <li class="sub-dropdown-kategori">
+            <a href="iphone.html">iPhone</a>
+          </li>
+          <li class="sub-dropdown-kategori">
+            <a href="samsung.html">Samsung Galaxy</a>
+          </li>
+        </ul>
+      </div>
+
+      <a class="nav-link" href="#">Cart</a>
+      <a class="nav-link" href="#">Wishlist</a>
+    </nav>
+
+    <main class="produk-container">
+      <!-- ========== 2. KIRI: FOTO + SPESIFIKASI ========== -->
+      <div class="produk-kiri">
+        <img
+          id="gambar-produk"
+          src="image/Galaxy_s25_hijau.png"
+          class="img-main-product"
+          alt="Galaxy S25"
+        />
+
+        <div class="spesifikasi-produk">
+          <h3>Spesifikasi Utama</h3>
+          <div class="spesifikasi-grid">
+            <div class="spesifikasi-item">
+              <img src="icons/layar.svg" alt="Layar" />
+              <div>
+                <h4>Layar</h4>
+                <p>6,2 inci FHD+ Dynamic AMOLED 2X, 120Hz</p>
+              </div>
+            </div>
+
+            <div class="spesifikasi-item">
+              <img src="icons/kamera.svg" alt="Kamera" />
+              <div>
+                <h4>Kamera</h4>
+                <p>50 MP + 12 MP + 10 MP</p>
+              </div>
+            </div>
+
+            <div class="spesifikasi-item">
+              <img src="icons/baterai.svg" alt="Baterai" />
+              <div>
+                <h4>Baterai</h4>
+                <p>4.000 mAh</p>
+              </div>
+            </div>
+
+            <div class="spesifikasi-item">
+              <img src="icons/chipset.svg" alt="Chipset" />
+              <div>
+                <h4>Chipset</h4>
+                <p>Snapdragon 8 Elite for Galaxy (Octa-Core)</p>
+              </div>
+            </div>
+
+            <div class="spesifikasi-item">
+              <img src="icons/penyimpanan.svg" alt="Penyimpanan" />
+              <div>
+                <h4>Penyimpanan</h4>
+                <p>256 GB / 512 GB</p>
+              </div>
+            </div>
+
+            <div class="spesifikasi-item">
+              <img src="icons/os.svg" alt="Sistem Operasi" />
+              <div>
+                <h4>Sistem Operasi</h4>
+                <p>Android 15</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 3. KANAN: INFO PRODUK ========== -->
+      <div class="produk-kanan">
+        <h1 class="judul" id="judul">Galaxy S25</h1>
+        <p class="sku">SKU: SM-S931B</p>
+        <h2 class="harga" id="harga">Rp 12.699.000</h2>
+        <p>atau</p>
+        <p class="cicilan" id="cicilan">Rp 529.125/bln. untuk 24 bln.*</p>
+
+        <!-- ========== 4. PILIH WARNA ========== -->
+        <div class="pilihan-warna">
+          <h3>Pilih Warna</h3>
+
+          <div class="warna-row">
+            <button
+              type="button"
+              class="btn-warna active"
+              data-gambar="image/Galaxy_s25_hijau.png"
+              style="background-color: #dff1e5"
+              title="Mint"
+            ></button>
+          </div>
+
+          <div class="warna-row">
+            <button
+              type="button"
+              class="btn-warna"
+              data-gambar="image/Galaxy_s25_biru.png"
+              style="background-color: #3e5479"
+              title="Navy"
+            ></button>
+          </div>
+
+          <div class="warna-row">
+            <button
+              type="button"
+              class="btn-warna"
+              data-gambar="image/samsung s25.png"
+              style="background-color: #d2dde9"
+              title="Icy Blue"
+            ></button>
+          </div>
+
+          <div class="warna-row">
+            <button
+              type="button"
+              class="btn-warna"
+              data-gambar="image/Galaxy_s25_hitam.png"
+              style="background-color: #7e7f81"
+              title="Silver Shadow"
+            ></button>
+          </div>
+        </div>
+
+        <!-- ========== 5. PILIH KAPASITAS ========== -->
+        <div class="pilihan-kapasitas">
+          <p class="label-kapasitas">Kapasitas</p>
+          <div class="kapasitas-row">
+            <button type="button" class="btn-subtle btn-kapasitas active" data-kapasitas="256" data-harga="12699000">
+              256 GB
+            </button>
+            <button type="button" class="btn-subtle btn-kapasitas" data-kapasitas="512" data-harga="14899000">
+              512 GB
+            </button>
+          </div>
+        </div>
+
+        <!-- ========== 6. TOMBOL PEMBELIAN ========== -->
+        <div class="tombol-pembelian">
+          <a href="cart.html" class="btn-keranjang">Tambah ke Keranjang</a>
+          <a href="pembayaran.html" class="btn-beli">Beli Sekarang</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="produk.js"></script>
+  </body>
+</html>

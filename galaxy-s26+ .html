@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gadbox - Samsung Galaxy S26+</title>
+    <link rel="stylesheet" href="produk.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="navbar-brand" href="Home.html">Gadbox</a>
+
+      <form class="search-form" role="search" id="searchForm" autocomplete="off">
+        <input class="search-box" type="search" placeholder="Search" aria-label="Search" id="searchInput" />
+        <ul id="searchHistory" class="search-history"></ul>
+      </form>
+
+      <a class="nav-link" href="Home.html">Home</a>
+
+      <div class="dropdown-kategori">
+        <a class="nav-link" style="cursor: pointer">Category ▾</a>
+        <ul class="dropdown-menu-custom">
+          <li class="sub-dropdown-kategori"><a href="iphone.html">iPhone</a></li>
+          <li class="sub-dropdown-kategori"><a href="samsung.html">Samsung Galaxy</a></li>
+        </ul>
+      </div>
+
+      <a class="nav-link" href="#">Cart</a>
+      <a class="nav-link" href="#">Wishlist</a>
+    </nav>
+
+    <main class="produk-container">
+      <div class="produk-kiri">
+        <img id="gambar-produk" src="image/galaxy s26+-biru.png" class="img-main-product" alt="Galaxy S26+" />
+
+        <div class="spesifikasi-produk">
+          <h3>Spesifikasi Utama</h3>
+          <div class="spesifikasi-grid">
+            <div class="spesifikasi-item">
+              <img src="icons/layar.svg" alt="Layar" />
+              <div><h4>Layar</h4><p>6,7 inci QHD+ Dynamic AMOLED 2X, 120Hz</p></div>
+            </div>
+            <div class="spesifikasi-item">
+              <img src="icons/kamera.svg" alt="Kamera" />
+              <div><h4>Kamera</h4><p>50 MP + 12 MP + 10 MP</p></div>
+            </div>
+            <div class="spesifikasi-item">
+              <img src="icons/baterai.svg" alt="Baterai" />
+              <div><h4>Baterai</h4><p>4.900 mAh, Super Fast Charging 45W</p></div>
+            </div>
+            <div class="spesifikasi-item">
+              <img src="icons/chipset.svg" alt="Chipset" />
+              <div><h4>Chipset</h4><p>Exynos 2600 (Octa-Core, 2 nm)</p></div>
+            </div>
+            <div class="spesifikasi-item">
+              <img src="icons/penyimpanan.svg" alt="Penyimpanan" />
+              <div><h4>Penyimpanan</h4><p>12/256 GB / 12/512 GB</p></div>
+            </div>
+            <div class="spesifikasi-item">
+              <img src="icons/os.svg" alt="Sistem Operasi" />
+              <div><h4>Sistem Operasi</h4><p>Android 16 (One UI 8.5)</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="produk-kanan">
+        <h1 class="judul" id="judul">Galaxy S26+</h1>
+        <p class="sku">SKU: SM-S947B</p>
+        <h2 class="harga" id="harga">Rp 18.299.000</h2>
+        <p>atau</p>
+        <p class="cicilan" id="cicilan">Rp 762.458/bln. untuk 24 bln.*</p>
+
+        <div class="pilihan-warna">
+          <h3>Pilih Warna</h3>
+
+          <div class="warna-row">
+            <button type="button" class="btn-warna active" data-gambar="image/galaxy s26+-biru.png" style="background-color: #a9cbe6" title="Sky Blue"></button>
+          </div>
+          <div class="warna-row">
+            <button type="button" class="btn-warna" data-gambar="image/Galaxy s26+-ungu.png" style="background-color: #6e5f9b" title="Cobalt Violet"></button>
+          </div>
+          <div class="warna-row">
+            <button type="button" class="btn-warna" data-gambar="image/samsung-s26-putih.png" style="background-color: #eeeeee" title="White"></button>
+          </div>
+          <div class="warna-row">
+            <button type="button" class="btn-warna" data-gambar="image/Galaxy s26+-hitam.png" style="background-color: #1f1f21" title="Black"></button>
+          </div>
+        </div>
+
+        <div class="pilihan-kapasitas">
+          <p class="label-kapasitas">Kapasitas</p>
+          <div class="kapasitas-row">
+            <button type="button" class="btn-subtle btn-kapasitas active" data-kapasitas="256" data-harga="18299000">256 GB</button>
+            <button type="button" class="btn-subtle btn-kapasitas" data-kapasitas="512" data-harga="21299000">512 GB</button>
+          </div>
+        </div>
+
+        <div class="tombol-pembelian">
+          <a href="cart.html" class="btn-keranjang">Tambah ke Keranjang</a>
+          <a href="pembayaran.html" class="btn-beli">Beli Sekarang</a>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      var TENOR = 24;
+      function rupiah(n) { return "Rp " + new Intl.NumberFormat("id-ID").format(n); }
+
+      var gambar = document.getElementById("gambar-produk");
+      var tombolWarna = document.querySelectorAll(".btn-warna");
+      tombolWarna.forEach(function (tombol) {
+        tombol.addEventListener("click", function () {
+          tombolWarna.forEach(function (t) { t.classList.remove("active"); });
+          tombol.classList.add("active");
+          gambar.src = tombol.dataset.gambar;
+        });
+      });
+
+      var hargaEl = document.getElementById("harga");
+      var cicilanEl = document.getElementById("cicilan");
+      var tombolKapasitas = document.querySelectorAll(".btn-kapasitas");
+      tombolKapasitas.forEach(function (tombol) {
+        tombol.addEventListener("click", function () {
+          tombolKapasitas.forEach(function (t) { t.classList.remove("active"); });
+          tombol.classList.add("active");
+          var harga = Number(tombol.dataset.harga);
+          hargaEl.textContent = rupiah(harga);
+          cicilanEl.textContent = rupiah(Math.round(harga / TENOR)) + "/bln. untuk " + TENOR + " bln.*";
+        });
+      });
+    </script>
+  </body>
+</html>

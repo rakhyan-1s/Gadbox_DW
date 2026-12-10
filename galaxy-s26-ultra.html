@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gadbox - Samsung Galaxy S26 Ultra</title>
+    <link rel="stylesheet" href="produk.css" />
+  </head>
+  <body>
+    <!-- ========== 1. NAVBAR ========== -->
+    <nav class="navbar">
+      <a class="navbar-brand" href="Home.html">Gadbox</a>
+
+      <form class="search-form" role="search" id="searchForm" autocomplete="off">
+        <input class="search-box" type="search" placeholder="Search" aria-label="Search" id="searchInput" />
+        <ul id="searchHistory" class="search-history"></ul>
+      </form>
+
+      <a class="nav-link" href="Home.html">Home</a>
+
+      <div class="dropdown-kategori">
+        <a class="nav-link" style="cursor: pointer">Category ▾</a>
+
+        <ul class="dropdown-menu-custom">
+          <li class="sub-dropdown-kategori">
+            <a href="iphone.html">iPhone</a>
+          </li>
+          <li class="sub-dropdown-kategori">
+            <a href="samsung.html">Samsung Galaxy</a>
+          </li>
+        </ul>
+      </div>
+
+      <a class="nav-link" href="#">Cart</a>
+      <a class="nav-link" href="#">Wishlist</a>
+    </nav>
+
+    <main class="produk-container">
+      <!-- ========== 2. KIRI: FOTO + SPESIFIKASI ========== -->
+      <div class="produk-kiri">
+        <img
+          id="gambar-produk"
+          src="image/samsung_galaxy_s26_biru_HD_tanpa_background.png"
+          class="img-main-product"
+          alt="Galaxy S26 Ultra"
+        />
+
+        <div class="spesifikasi-produk">
+          <h3>Spesifikasi Utama</h3>
+          <div class="spesifikasi-grid">
+            <div class="spesifikasi-item">
+              <img src="icons/layar.svg" alt="Layar" />
+              <div>
+                <h4>Layar</h4>
+                <p>6,9 inci QHD+ Dynamic AMOLED 2X, 120Hz, Privacy Display</p>
+              </div>
+            </div>
+
+            <div class="spesifikasi-item">
+              <img src="icons/kamera.svg" alt="Kamera" />
+              <div>
+                <h4>Kamera</h4>
+                <p>200 MP + 50 MP + 50 MP + 10 MP</p>
+              </div>
+            </div>
+
+            <div class="spesifikasi-item">
+              <img src="icons/baterai.svg" alt="Baterai" />
+              <div>
+                <h4>Baterai</h4>
+                <p>5.000 mAh, Super-Fast Charging 3.0</p>
+              </div>
+            </div>
+
+            <div class="spesifikasi-item">
+              <img src="icons/chipset.svg" alt="Chipset" />
+              <div>
+                <h4>Chipset</h4>
+                <p>Snapdragon 8 Elite Gen 5 for Galaxy (Octa-Core)</p>
+              </div>
+            </div>
+
+            <div class="spesifikasi-item">
+              <img src="icons/penyimpanan.svg" alt="Penyimpanan" />
+              <div>
+                <h4>Penyimpanan</h4>
+                <p>256 GB / 512 GB / 1 TB</p>
+              </div>
+            </div>
+
+            <div class="spesifikasi-item">
+              <img src="icons/os.svg" alt="Sistem Operasi" />
+              <div>
+                <h4>Sistem Operasi</h4>
+                <p>Android 16 (One UI 8.5)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 3. KANAN: INFO PRODUK ========== -->
+      <div class="produk-kanan">
+        <h1 class="judul" id="judul">Galaxy S26 Ultra</h1>
+        <p class="sku">SKU: SM-S948B</p>
+        <h2 class="harga" id="harga">Rp 24.499.000</h2>
+        <p>atau</p>
+        <p class="cicilan" id="cicilan">Rp 1.020.792/bln. untuk 24 bln.*</p>
+
+        <!-- ========== 4. PILIH WARNA ========== -->
+        <div class="pilihan-warna">
+          <h3>Pilih Warna</h3>
+
+          <div class="warna-row">
+            <button
+              type="button"
+              class="btn-warna active"
+              data-gambar="image/Galaxy s26 ultra-biru.png"
+              style="background-color: #a9cbe6"
+              title="Sky Blue"
+            ></button>
+          </div>
+
+          <div class="warna-row">
+            <button
+              type="button"
+              class="btn-warna"
+              data-gambar="image/Galaxy s26 ultra-ungu.png"
+              style="background-color: #6e5f9b"
+              title="Cobalt Violet"
+            ></button>
+          </div>
+
+          <div class="warna-row">
+            <button
+              type="button"
+              class="btn-warna"
+              data-gambar="image/samsung-s26-putih.png"
+              style="background-color: #eeeeee"
+              title="White"
+            ></button>
+          </div>
+
+          <div class="warna-row">
+            <button
+              type="button"
+              class="btn-warna"
+              data-gambar="image/Galaxy s26 uitra-hitam.png"
+              style="background-color: #1f1f21"
+              title="Black"
+            ></button>
+          </div>
+        </div>
+
+        <!-- ========== 5. PILIH KAPASITAS ========== -->
+        <div class="pilihan-kapasitas">
+          <p class="label-kapasitas">Kapasitas</p>
+          <div class="kapasitas-row">
+            <button type="button" class="btn-subtle btn-kapasitas active" data-kapasitas="256" data-harga="24499000">
+              256 GB
+            </button>
+            <button type="button" class="btn-subtle btn-kapasitas" data-kapasitas="512" data-harga="27499000">
+              512 GB
+            </button>
+            <button type="button" class="btn-subtle btn-kapasitas" data-kapasitas="1024" data-harga="31999000">
+              1 TB
+            </button>
+          </div>
+        </div>
+
+        <!-- ========== 6. TOMBOL PEMBELIAN ========== -->
+        <div class="tombol-pembelian">
+          <a href="cart.html" class="btn-keranjang">Tambah ke Keranjang</a>
+          <a href="pembayaran.html" class="btn-beli">Beli Sekarang</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="produk.js"></script>
+  </body>
+</html>
