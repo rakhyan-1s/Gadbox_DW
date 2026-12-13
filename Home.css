@@ -436,4 +436,39 @@ body {
     .btn-beli {
         padding: 12px 25px;
     }
+
+    /* --- BANNER di HP: jangan lagi teks menimpa gambar.
+       Gambar di atas, teks & tombol menyusul di bawahnya,
+       jadi tidak ada yang terpotong di layar sempit. --- */
+    .banner {
+        margin: 0 8px;
+    }
+
+    .banner .card-img {
+        width: 100%;
+    }
+
+    .card-text-wrapper {
+        position: static;                    /* keluar dari mode overlay */
+        transform: none;
+        width: 100%;
+        padding: 12px 10px 0;
+        box-sizing: border-box;
+    }
+
+    .card-title {
+        font-size: 20px;
+    }
+
+    .card-text {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .card-btn-wrapper {
+        position: static;
+        transform: none;
+        padding: 12px 0 16px;
+        text-align: center;
+    }
 }

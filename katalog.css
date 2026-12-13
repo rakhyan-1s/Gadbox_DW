@@ -213,3 +213,79 @@ body {
     margin: auto;
     color: #000000;
 }
+
+
+/* ============================================================
+   RESPONSIVE — tablet & HP
+   Grid kartu produk menyesuaikan lebar layar supaya
+   tidak ada kartu yang terpotong di layar sempit.
+   ============================================================ */
+@media screen and (max-width: 900px) {
+    .kategori-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin: 14px;
+    }
+
+    .kategori-container {
+        margin: 18px 12px;
+    }
+
+    .kategori-item img {
+        width: 90px;
+        height: 110px;
+    }
+
+    .span-p-merk {
+        font-size: 17px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .kategori-grid {
+        grid-template-columns: repeat(2, 1fr);   /* 2 kartu per baris di HP */
+        gap: 10px;
+        margin: 10px;
+    }
+
+    .kategori-container {
+        margin: 12px 8px;
+        padding: 5px;
+        border-radius: 14px;
+    }
+
+    .kategori-item {
+        padding: 14px 4px;
+        gap: 10px;
+        border-radius: 10px;
+        min-width: 0;                 /* wajib: biar track grid ga kepotong */
+    }
+
+    .kategori-item img {
+        width: 75px;
+        height: 95px;
+    }
+
+    .span-p-merk {
+        font-size: 15px;
+        overflow-wrap: break-word;
+    }
+
+    .span-p-harga {
+        font-size: 12px;
+    }
+
+    .container-text {
+        margin: 22px 14px;
+        font-size: 22px;
+    }
+
+    /* Judul halaman kategori ga lagi numpuk jadi 3 baris */
+    .kategorii-judul,
+    h1 {
+        font-size: 24px;
+        margin: 22px 14px;
+        text-align: center;
+        word-break: keep-all;
+    }
+}
