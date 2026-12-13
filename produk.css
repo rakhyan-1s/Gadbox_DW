@@ -253,6 +253,25 @@ body {
         width: 100%;
     }
 
+    /* Urutan yang benar di HP: gambar produk dulu, lalu judul,
+       harga, pilihan warna & kapasitas (dari produk-kanan), dan
+       spesifikasi paling bawah. Tanpa ini, seluruh blok "kiri"
+       (gambar + spesifikasi) numpuk duluan dan judul produk
+       terdorong ke paling bawah halaman. */
+    .produk-kiri,
+    .produk-kanan {
+        display: contents;   /* anak-anaknya ikut tersusun langsung */
+    }
+
+    .produk-container > .produk-kiri > .img-main-product,
+    .produk-container > .produk-kanan > * {
+        width: 100%;
+    }
+
+    .img-main-product { order: 0; }
+    .produk-kanan > * { order: 1; }
+    .spesifikasi-produk { order: 2; }
+
     .judul {
         font-size: 35px;
     }

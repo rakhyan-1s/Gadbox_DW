@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gadbox - Pembayaran</title>
     <link rel="stylesheet" href="bayar.css">
+    <link rel="stylesheet" href="navbar.css">
 </head>
 <body>
     <!-- BAGIAN NAVBAR (sama kayak page produk) -->
@@ -120,7 +121,7 @@
                         </div>
                         <div class="item-harga">
                             <p class="item-harga-angka" id="pesanan-harga">Rp 29.999.000</p>
-                            <p class="item-jumlah">× 1</p>
+                            <p class="item-jumlah" id="item-jumlah">× 1</p>
                         </div>
                     </div>
 
@@ -151,28 +152,53 @@
     </footer>
 
     <script>
-    // 1. Ambil data pesanan yang disimpan pas tombol "Beli Sekarang" dipencet di page produk
-    const order = JSON.parse(localStorage.getItem('gadbox_order')) || {
-        // Data cadangan kalau page ini dibuka langsung (tanpa lewat page produk)
-        nama: 'iPhone 17 Pro',
-        kapasitas: '256 GB',
-        warna: 'Cosmic Orange',
-        harga: 29999000,
-        gambar: 'image/aipong17pro-removebg-preview.png'
-    };
+    // ============================================================
+    // 1. BACA PESANAN + VALIDASI (perbaikan bug data lama)
+    // ============================================================
+    // Dulu: kalau pembayaran.html dibuka langsung, dipakai data
+    // cadangan iPhone 17 Pro -> data lama/bohong ikut kepakai.
+    // Sekarang: tanpa data cadangan. Kalau tidak ada pesanan sah
+    // (dari "Beli Sekarang" atau dari keranjang), pengguna
+    // langsung dilempar balik ke Home + data kotor dibersihkan.
+    const order = JSON.parse(localStorage.getItem('gadbox_order'));
+
+    // Pesanan dari keranjang: pastikan semua barangnya MASIH ada di
+    // keranjang sekarang. Kalau ada yang sudah dihapus setelah tombol
+    // "Lanjut" dipencet, pesanan ini tidak sah lagi -> lempar ke Home.
+    let orderSah = false;
+    if (order && order.nama && order.harga) {
+        if (order.dariCart && order.kunciList) {
+            const isiCart = JSON.parse(localStorage.getItem('gadbox_cart')) || [];
+            const kunciCart = isiCart.map(function(item) { return item.kunci; });
+            orderSah = order.kunciList.every(function(k) { return kunciCart.indexOf(k) !== -1; });
+        } else {
+            orderSah = true;   // dari "Beli Sekarang" -> sah
+        }
+    }
+
+    if (!orderSah) {
+        alert('Belum ada produk yang dipilih. Silakan pilih produk dulu.');
+        localStorage.removeItem('gadbox_order');   // bersihkan sisa data lama
+        window.location.replace('Home.html');     // jangan bisa klik "back" balik sini
+        throw new Error('Tidak ada pesanan yang valid.');   // stop script ini di sini
+    }
 
     function formatRupiah(angka) {
         return 'Rp ' + angka.toLocaleString('id-ID');
     }
 
-    // 2. Isi ringkasan pesanan dari data pesanan
+    // ============================================================
+    // 2. ISI RINGKASAN PESANAN
+    // ============================================================
     const ongkir = 25000;
     const total = order.harga + ongkir;
+    const jumlahTeks = order.jumlah ? ' × ' + order.jumlah : ' × 1';
 
     document.getElementById('pesanan-gambar').src = order.gambar;
     document.getElementById('pesanan-nama').textContent = order.nama;
     document.getElementById('pesanan-ket').textContent = order.kapasitas + (order.warna ? ' | ' + order.warna : '');
     document.getElementById('pesanan-harga').textContent = formatRupiah(order.harga);
+    document.getElementById('item-jumlah').textContent = jumlahTeks;
     document.getElementById('ringkasan-subtotal').textContent = formatRupiah(order.harga);
     document.getElementById('ringkasan-ongkir').textContent = formatRupiah(ongkir);
     document.getElementById('ringkasan-total').textContent = formatRupiah(total);
@@ -198,96 +224,18 @@
             'Terima kasih sudah berbelanja di Gadbox.'
         );
 
-        // Pesanan selesai, hapus data pesanan lalu balik ke Home
+        // Pesanan selesai: bersihkan order + keranjang, lalu balik ke Home
         localStorage.removeItem('gadbox_order');
+        const sisaCart = (JSON.parse(localStorage.getItem('gadbox_cart')) || [])
+            .filter(item => !item.dicentang);   // barang yang tidak dibayar tetap ada
+        localStorage.setItem('gadbox_cart', JSON.stringify(sisaCart));
         window.location.href = 'Home.html';
     });
     </script>
 
-    <!-- SCRIPT SEARCH BAR (sama kayak page lain) -->
-    <script>
-    const routes = {
-        "galaxy a54": "galaxy-a54.html",
-        "galaxy a55": "galaxy-a55.html",
-        "galaxy a56": "galaxy-a56.html",
-        "galaxy s21": "galaxy-s21.html",
-        "galaxy s22": "galaxy-s22.html",
-        "galaxy s23": "galaxy-s23.html",
-        "galaxy s24": "galaxy-s24.html",
-        "galaxy s25": "galaxy-s25.html",
-        "galaxy s26": "galaxy-s26.html",
-        "galaxy s26 ultra": "galaxy-s26-ultra.html",
-        "galaxy z flip 6": "galaxy-z-flip-6.html",
-        "iphone": "iphone.html",
-        "iphone 11": "iphone-11.html",
-        "iphone 12": "iphone-12.html",
-        "iphone 13": "iphone-13.html",
-        "iphone 14": "iphone-14.html",
-        "iphone 15": "iphone-15.html",
-        "iphone 16": "iphone-16.html",
-        "iphone 16 pro": "iphone-16-pro.html",
-        "iphone 17": "iphone-17.html",
-        "iphone 17 pro": "iphone-17-pro.html",
-        "iphone 17 pro max": "iphone-17-pro-max.html",
-        "samsung": "samsung.html"
-    };
-
-    const form = document.getElementById('searchForm');
-    const input = document.getElementById('searchInput');
-    const historyBox = document.getElementById('searchHistory');
-
-    function doSearch(query) {
-        query = query.trim().toLowerCase();
-
-        if (!query) return;
-
-        let history = JSON.parse(localStorage.getItem('history')) || [];
-
-        history = [
-            query,
-            ...history.filter(item => item !== query)
-        ].slice(0, 5);
-
-        localStorage.setItem('history', JSON.stringify(history));
-
-        if (routes[query]) {
-            window.location.href = routes[query];
-        } else {
-            alert('Produk "' + query + '" tidak ditemukan.');
-        }
-    }
-
-    if (form && input && historyBox) {
-
-        input.addEventListener('focus', function() {
-            const history = JSON.parse(localStorage.getItem('history')) || [];
-
-            if (history.length > 0) {
-                historyBox.style.display = 'block';
-
-                historyBox.innerHTML = history.map(item =>
-                    `<li class="history-item" onclick="doSearch('${item}')">
-                        🕒 ${item}
-                    </li>`
-                ).join('');
-            }
-        });
-
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            doSearch(input.value);
-        });
-
-        input.addEventListener('input', function() {
-            historyBox.style.display = 'none';
-        });
-
-        document.addEventListener('click', function(e) {
-            if (!form.contains(e.target)) {
-                historyBox.style.display = 'none';
-            }
-        });
-    }
-    </script>
+    <!-- SCRIPT SEARCH BAR (live search + riwayat, dipakai semua halaman) -->
+    <script src="search.js"></script>
+    <!-- SCRIPT NAVBAR RESPONSIVE (hamburger) -->
+    <script src="navbar.js"></script>
 </body>
 </html>

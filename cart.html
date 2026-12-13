@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gadbox - Keranjang Belanja</title>
     <link rel="stylesheet" href="cart.css">
+    <link rel="stylesheet" href="navbar.css">
 </head>
 <body>
     
@@ -61,7 +62,16 @@
             </div>
             <div id="cart-list"></div>
             <div class="cart-footer">
-                <button type="button" class="btn-hapus" id="btn-hapus">🗑 Hapus Produk Terpilih</button>
+                <button type="button" class="btn-hapus" id="btn-hapus">
+                    <svg class="ikon-hapus" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 7h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M10 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M14 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Hapus Produk Terpilih
+                </button>
 
                 <div class="footer-kanan">
                     <p class="total-teks">Total: <span id="cart-total">Rp 0</span></p>
@@ -72,5 +82,7 @@
     </main>
 
     <script src="cart.js"></script>
+    <script src="search.js"></script>
+    <script src="navbar.js"></script>
 </body>
 </html>

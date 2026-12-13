@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gadbox - Samsung Galaxy</title>
     <link rel="stylesheet" href="katalog.css">
+    <link rel="stylesheet" href="navbar.css">
 </head>
 <body>
 
@@ -37,7 +38,7 @@
         </div>
 
         <a class="nav-link" href="cart.html">Cart</a>
-        <a class="nav-link" href="wishlist.html">Wishlist</a>
+        <a class="nav-link" href="#">Wishlist</a>
     </nav>
 
     <div class="kategori-container">
@@ -65,103 +66,32 @@
                     <p class="span-p-harga">Mulai dari Rp 17.999.000</p>
                 </a>
                 <a href="galaxy-s25.html" class="kategori-item">
-                    <img src="image/Galaxy_s25_hijau.png" alt="Galaxy-s25">
-                    <span class="span-p-merk">Galaxy-s25</span>
-                    <p class="span-p-harga">Mulai dari Rp 12699000</p>
+                    <img src="image/Galaxy_s25_hijau.png" alt="Galaxy S25">
+                    <span class="span-p-merk">Galaxy S25</span>
+                    <p class="span-p-harga">Mulai dari Rp 12.699.000</p>
                 </a>
                 <a href="galaxy-s26-ultra.html" class="kategori-item">
-                    <img src="image/samsung_galaxy_s26_biru_HD_tanpa_background.png" alt="Galaxy-s26 ultra">
-                    <span class="span-p-merk">Galaxy-s26 ultra</span>
-                    <p class="span-p-harga">Mulai dari Rp 24499000</p>
+                    <img src="image/samsung_galaxy_s26_biru_HD_tanpa_background.png" alt="Galaxy S26 Ultra">
+                    <span class="span-p-merk">Galaxy S26 Ultra</span>
+                    <p class="span-p-harga">Mulai dari Rp 24.499.000</p>
                 </a>
                  <a href="galaxy-s26.html" class="kategori-item">
-                    <img src="image/Galaxy s26-biru.png" alt="Galaxy-s26">
-                    <span class="span-p-merk">Galaxy-s26</span>
-                    <p class="span-p-harga">Mulai dari Rp 15299000</p>
+                    <img src="image/Galaxy s26-biru.png" alt="Galaxy S26">
+                    <span class="span-p-merk">Galaxy S26</span>
+                    <p class="span-p-harga">Mulai dari Rp 15.299.000</p>
                 </a>
                 <a href="galaxy-s26+ .html" class="kategori-item">
-                    <img src="image/galaxy s26+-biru.png" alt="Galaxy-s26+">
-                    <span class="span-p-merk">Galaxy-s26+</span>
-                    <p class="span-p-harga">Mulai dari Rp 18299000</p>
+                    <img src="image/galaxy s26+-biru.png" alt="Galaxy S26+">
+                    <span class="span-p-merk">Galaxy S26+</span>
+                    <p class="span-p-harga">Mulai dari Rp 18.299.000</p>
                 </a>
                 <a href="galaxy-sA56-5G.html" class="kategori-item">
-                    <img src="image/galaxy A56 5G-hitm.png" alt="Galaxy-s56-5G">
-                    <span class="span-p-merk">Galaxy-S56-5G</span>
-                    <p class="span-p-harga">Mulai dari Rp 5699000</p>
+                    <img src="image/galaxy A56 5G-hitm.png" alt="Galaxy A56 5G">
+                    <span class="span-p-merk">Galaxy A56 5G</span>
+                    <p class="span-p-harga">Mulai dari Rp 5.699.000</p>
                 </a>
         </div>
     </div>
-
-    <script>
-
-    const routes = {
-        "galaxy a54": "galaxy-a54.html",
-        "galaxy a55": "galaxy-a55.html",
-        "galaxy a56": "galaxy-a56.html",
-        "galaxy s21": "galaxy-s21.html",
-        "galaxy s22": "galaxy-s22.html",
-        "galaxy s23": "galaxy-s23.html",
-        "galaxy s24": "galaxy-s24.html",
-        "galaxy s25": "galaxy-s25.html",
-        "galaxy s26": "galaxy-s26.html",
-        "galaxy s26 ultra": "galaxy-s26-ultra.html",
-        "galaxy z flip 6": "galaxy-z-flip-6.html",
-        "iphone": "iphone.html",
-        "iphone 11": "iphone-11.html",
-        "iphone 12": "iphone-12.html",
-        "iphone 13": "iphone-13.html",
-        "iphone 14": "iphone-14.html",
-        "iphone 15": "iphone-15.html",
-        "iphone 16": "iphone-16.html",
-        "iphone 16 pro": "iphone-16-pro.html",
-        "iphone 17": "iphone-17.html",
-        "iphone 17 pro": "iphone-17-pro.html",
-        "iphone 17 pro max": "iphone-17-pro-max.html",
-        "samsung": "samsung.html"
-    };
-
-    const form = document.getElementById('searchForm');
-    const input = document.getElementById('searchInput');
-    const historyBox = document.getElementById('searchHistory');
-
-
-    window.doSearch = (query) => {
-        query = query.trim().toLowerCase();
-        if (!query) return;
-
-
-        let history = JSON.parse(localStorage.getItem('history')) || [];
-        history = [query, ...history.filter(k => k !== query)].slice(0, 5);
-        localStorage.setItem('history', JSON.stringify(history));
-
-
-        if (routes[query]) window.location.href = routes[query];
-        else alert(`Produk "${query}" tidak ditemukan.`);
-    };
-
-
-    input.onfocus = () => {
-        let history = JSON.parse(localStorage.getItem('history')) || [];
-        if (history.length) {
-            historyBox.style.display = 'block';
-            historyBox.innerHTML = history.map(k =>
-                `<li class="history-item" onclick="doSearch('${k}')">🕒 ${k}</li>`
-            ).join('');
-        }
-    };
-
-
-    form.onsubmit = (e) => {
-        e.preventDefault();
-        doSearch(input.value);
-    };
-
-
-    input.oninput = () => historyBox.style.display = 'none';
-    document.onclick = (e) => {
-        if (!form.contains(e.target)) historyBox.style.display = 'none';
-    };
-    </script>
 
     
     <script>
@@ -172,5 +102,7 @@
         navAuth.title = `Login sebagai ${savedUser.email}`;
     }
     </script>
+    <script src="search.js"></script>
+    <script src="navbar.js"></script>
 </body>
 </html>
