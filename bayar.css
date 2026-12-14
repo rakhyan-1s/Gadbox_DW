@@ -1,3 +1,7 @@
+html {
+    scroll-behavior: smooth;
+}
+
 /* RESET */
 * {
     margin: 0;
@@ -168,6 +172,33 @@ body {
 
 .baris-data .nilai {
     color: #666;
+}
+
+/* --- INPUT DALAM KARTU PENGIRIMAN ---
+   Kolom isian Nama Penerima / Alamat / No. HP: tampil menyatu
+   dengan desain kartu (garis bawah tipis, tanpa kotak tebal),
+   sisa baris tetap seperti sebelumnya. */
+.baris-data .nilai-input {
+    flex: 1;
+    min-width: 0;                /* biar bisa menyusut di layar HP */
+    border: none;
+    border-bottom: 1px dashed #C9C4E4;
+    background: transparent;
+    padding: 2px 2px 4px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #444;
+    outline: none;
+    border-radius: 0;
+}
+
+.baris-data .nilai-input::placeholder {
+    color: #A9A6BF;
+}
+
+.baris-data .nilai-input:focus {
+    border-bottom: 1.5px solid #7357C8;   /* aksen ungu */
+    color: #29245C;
 }
 
 /* --- PILIHAN METODE PEMBAYARAN (2x2) --- */
@@ -403,5 +434,20 @@ body {
 
     .metode-grid {
         grid-template-columns: 1fr;
+    }
+
+    /* Kartu Pengiriman di HP: label di atas, input di bawahnya
+       (label "Nama Penerima :" tidak lagi memotong lebar input) */
+    .baris-data {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .baris-data .label {
+        white-space: normal;
+    }
+
+    .baris-data .nilai-input {
+        width: 100%;
     }
 }

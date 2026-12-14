@@ -1,12 +1,13 @@
 
+html {
+    scroll-behavior: smooth;
+}
+
+/* RESET */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-
-* {
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -20,11 +21,13 @@ button:active {
     box-shadow: none;
 }
 
+/* BODY */
 body {
     background-color: white;
     color: #29245C;
 }
 
+/* NAVBAR */
 .navbar {
     display: flex;
     align-items: center;
@@ -67,6 +70,8 @@ body {
 .nav-link:hover {
     color: #7357C8;
 }
+
+/* DROPDOWN KATEGORI */
 .dropdown-kategori {
     position: relative;
 }
@@ -105,6 +110,7 @@ body {
     display: block;
 }
 
+/* SEARCH HISTORY */
 .search-history {
     display: none;
     position: absolute;
@@ -118,6 +124,8 @@ body {
     display: block;
 }
 
+/* ================= KERANJANG BELANJA ================= */
+
 .cart-container {
     max-width: 1560px;
     margin: auto;
@@ -126,6 +134,7 @@ body {
     overflow: hidden;
 }
 
+/* JUDUL */
 .cart-judul {
     margin-bottom: 22px;
 }
@@ -141,7 +150,7 @@ body {
     color: #666;
 }
 
-
+/* KARTU */
 .cart-kartu {
     background-color: white;
     border: 1px solid #E5E7EB;
@@ -150,12 +159,23 @@ body {
     padding: 24px 28px;
 }
 
-
-.cart-header {
+/* HEADER DAN BARIS PRODUK */
+/* Menggunakan pembagian kolom yang sama agar sejajar */
+.cart-header,
+.cart-item {
     display: grid;
-    grid-template-columns: 8% 30% 15% 15% 18% 8%;
+    grid-template-columns:
+        minmax(40px, 0.6fr)
+        minmax(200px, 2.5fr)
+        minmax(110px, 1.3fr)
+        minmax(110px, 1.3fr)
+        minmax(130px, 1.5fr)
+        minmax(70px, 0.8fr);
     align-items: center;
     gap: 10px;
+}
+
+.cart-header {
     padding-bottom: 14px;
     border-bottom: 1px solid #E5E7EB;
     font-weight: bold;
@@ -163,6 +183,12 @@ body {
     font-size: 16px;
 }
 
+/* HEADER AKSI */
+.kol-aksi {
+    text-align: center;
+}
+
+/* PILIH SEMUA */
 .pilih-semua {
     display: flex;
     align-items: center;
@@ -171,16 +197,13 @@ body {
     font-weight: bold;
 }
 
-
+/* BARIS PRODUK */
 .cart-item {
-    display: grid;
-    grid-template-columns: 8% 30% 15% 15% 18% 8%;
-    align-items: center;
-    gap: 10px;
     padding: 20px 0;
     border-bottom: 1px solid #E5E7EB;
 }
 
+/* CHECKBOX */
 .item-cek {
     width: 20px;
     height: 20px;
@@ -188,6 +211,7 @@ body {
     cursor: pointer;
 }
 
+/* INFORMASI PRODUK */
 .item-produk {
     display: flex;
     align-items: center;
@@ -216,6 +240,7 @@ body {
     color: #666;
 }
 
+/* HARGA DAN SUBTOTAL */
 .item-harga,
 .item-subtotal {
     font-size: 17px;
@@ -223,7 +248,7 @@ body {
     color: #29245C;
 }
 
-
+/* JUMLAH PRODUK */
 .item-qty {
     display: flex;
     align-items: center;
@@ -257,26 +282,28 @@ body {
     font-weight: bold;
 }
 
+/* ================= IKON HAPUS PER PRODUK ================= */
 
 .item-hapus {
     border: none;
     background: none;
-    color: #7357C8;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 10px;
     cursor: pointer;
     justify-self: center;
+    margin: 0 auto;
     transition: 0.15s ease-in-out;
 }
 
-/* Ukuran ikon tempat sampah di dalam tombol */
 .ikon-hapus {
-    width: 22px;
-    height: 22px;
+    width: 30px;
+    height: 30px;
+    display: block;
+    object-fit: contain;
 }
 
 .item-hapus:hover {
@@ -284,7 +311,7 @@ body {
     transform: scale(1.08);
 }
 
-
+/* KERANJANG KOSONG */
 .cart-kosong {
     text-align: center;
     padding: 40px 0;
@@ -292,6 +319,7 @@ body {
     line-height: 1.7;
 }
 
+/* ================= FOOTER KERANJANG ================= */
 
 .cart-footer {
     display: flex;
@@ -302,6 +330,7 @@ body {
     padding-top: 20px;
 }
 
+/* HAPUS PRODUK TERPILIH */
 .btn-hapus {
     border: none;
     background: none;
@@ -315,15 +344,17 @@ body {
     gap: 8px;
 }
 
-.btn-hapus .ikon-hapus {
+.btn-hapus img {
     width: 18px;
     height: 18px;
+    object-fit: contain;
 }
 
 .btn-hapus:hover {
     color: #7357C8;
 }
 
+/* TOTAL DAN TOMBOL LANJUT */
 .footer-kanan {
     display: flex;
     align-items: center;
@@ -361,6 +392,7 @@ body {
     transform: scale(1.02);
 }
 
+/* ================= RESPONSIVE NAVBAR ================= */
 
 @media screen and (max-width: 768px) {
     .navbar {
@@ -378,6 +410,8 @@ body {
 }
 
 
+/* ================= RESPONSIVE CART ================= */
+
 @media screen and (max-width: 900px) {
 
     .cart-container {
@@ -388,45 +422,132 @@ body {
         font-size: 28px;
     }
 
-    
+    /* Sembunyikan header tabel */
     .cart-header {
         display: none;
     }
 
+    /* Kartu produk */
     .cart-item {
-        grid-template-columns: auto 1fr auto;
+        position: relative;
+        grid-template-columns: 24px minmax(0, 1fr) auto;
         grid-template-areas:
-            "cek   produk produk"
-            "cek   harga  harga"
-            "cek   qty    subtotal"
-            "cek   aksi   aksi";
-        row-gap: 10px;
+            "cek produk produk"
+            ". harga harga"
+            ". qty subtotal"
+            ". aksi aksi";
+        column-gap: 8px;
+        row-gap: 12px;
         border: 1px solid #E5E7EB;
         border-radius: 16px;
         padding: 16px;
         margin-bottom: 12px;
     }
 
-    .item-cek      { grid-area: cek; }
-    .item-produk   { grid-area: produk; }
-    .item-harga    { grid-area: harga; }
-    .item-qty      { grid-area: qty; justify-self: start; }
-    .item-subtotal { grid-area: subtotal; justify-self: end; }
-    .item-hapus    { grid-area: aksi; justify-self: end; }
+    /* Checkbox */
+    .item-cek {
+        grid-area: cek;
+        align-self: start;
+        margin-top: 8px;
+        width: 20px;
+        height: 20px;
+    }
 
+    /* Informasi produk */
+    .item-produk {
+        grid-area: produk;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .item-produk img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .item-nama {
+        font-size: 17px;
+    }
+
+    .item-varian {
+        font-size: 13px;
+    }
+
+    /* Harga */
+    .item-harga {
+        grid-area: harga;
+        font-size: 15px;
+        margin-top: 2px;
+    }
+
+    /* Tombol jumlah */
+    .item-qty {
+        grid-area: qty;
+        justify-self: start;
+        width: 116px;
+        padding: 5px;
+        gap: 6px;
+    }
+
+    .qty-btn {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+        font-size: 17px;
+    }
+
+    .qty-angka {
+        min-width: 18px;
+        text-align: center;
+        font-size: 15px;
+    }
+
+    /* Subtotal */
+    .item-subtotal {
+        grid-area: subtotal;
+        justify-self: end;
+        align-self: center;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+    /* Ikon hapus */
+    .item-hapus {
+        grid-area: aksi;
+        justify-self: end;
+        margin: 0;
+        width: 40px;
+        height: 40px;
+    }
+
+    .ikon-hapus {
+        width: 30px;
+        height: 30px;
+    }
+
+    /* Footer keranjang */
     .cart-footer {
         flex-direction: column;
         align-items: stretch;
-        text-align: center;
+        text-align: left;
+        gap: 18px;
     }
 
     .footer-kanan {
-        justify-content: space-between;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
         width: 100%;
     }
 
+    .total-teks {
+        text-align: left;
+    }
+
     .btn-lanjut {
+        width: 100%;
         text-align: center;
-        flex: 1;
     }
 }
+

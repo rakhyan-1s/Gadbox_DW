@@ -1,3 +1,7 @@
+html {
+    scroll-behavior: smooth;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -384,4 +388,115 @@ body {
 .btn-keranjang:hover,
 .btn-beli:hover {
     opacity: 0.85;
+}
+
+/* ================= PERAPIAN RESPONSIVE HP ================= */
+@media screen and (max-width: 768px) {
+
+    /* Jarak antarbagian produk */
+    .produk-container {
+        gap: 16px;
+        padding: 20px 18px;
+    }
+
+    /* Gambar produk */
+    .img-main-product {
+        height: 400px;
+        padding: 18px;
+    }
+
+    /* Judul produk */
+    .judul {
+        font-size: 32px;
+        margin-bottom: 6px;
+    }
+
+    /* SKU */
+    .sku {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    /* Harga */
+    .harga {
+        font-size: 25px;
+        margin-bottom: 4px;
+    }
+
+    .produk-kanan > p {
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+
+    .cicilan {
+        font-size: 15px;
+    }
+
+    /* Pilihan warna */
+    .pilihan-warna {
+        margin-top: 18px;
+    }
+
+    .warna-row {
+        margin-top: 8px;
+        gap: 10px;
+    }
+
+    .btn-warna {
+        width: 135px;
+        height: 32px;
+    }
+
+    /* Pilihan kapasitas */
+    .pilihan-kapasitas {
+        margin-top: 14px;
+    }
+
+    .label-pilihan,
+    .label-kapasitas {
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .kapasitas-row {
+        gap: 8px;
+    }
+
+    .btn-kapasitas {
+        padding: 12px 6px;
+        font-size: 14px;
+    }
+
+    /* Tombol pembelian */
+    .tombol-pembelian {
+        margin-top: 16px;
+        gap: 10px;
+    }
+
+    .btn-keranjang,
+    .btn-beli {
+        padding: 13px 8px;
+        font-size: 16px;
+    }
+
+    /* Spesifikasi */
+    .spesifikasi-produk {
+        margin-top: 12px;
+        padding: 14px;
+    }
+
+    .spesifikasi-produk h3 {
+        font-size: 17px;
+        margin-bottom: 10px;
+    }
+
+    .spesifikasi-grid {
+        gap: 8px;
+    }
+
+    .spesifikasi-item {
+        padding: 10px;
+        min-height: 80px;
+        gap: 8px;
+    }
 }

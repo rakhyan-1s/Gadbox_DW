@@ -43,22 +43,28 @@
         <div class="bayar-kiri">
 
             <!-- Kartu Informasi Pengiriman -->
+            <!-- Sekarang berupa kolom input: Nama Penerima, Alamat, No. HP
+                 bisa diketik & diedit langsung oleh pengguna. -->
             <div class="kartu">
                 <h2 class="kartu-judul">Informasi Pengiriman</h2>
 
                 <div class="baris-data">
-                    <p class="label">Nama Penerima :</p>
-                    <p class="nilai">Budi Santoso</p>
+                    <label class="label" for="namaPenerima">Nama Penerima :</label>
+                    <input class="nilai nilai-input" id="namaPenerima" type="text"
+                           placeholder="cth: Budi Santoso" value="Budi Santoso" />
                 </div>
 
                 <div class="baris-data">
-                    <p class="label">Alamat :</p>
-                    <p class="nilai">Jl. Melati No. 123, Jakarta Pusat, DKI Jakarta 10110</p>
+                    <label class="label" for="alamatPenerima">Alamat :</label>
+                    <input class="nilai nilai-input" id="alamatPenerima" type="text"
+                           placeholder="cth: Jl. Melati No. 123, Jakarta Pusat"
+                           value="Jl. Melati No. 123, Jakarta Pusat, DKI Jakarta 10110" />
                 </div>
 
                 <div class="baris-data">
-                    <p class="label">No. HP :</p>
-                    <p class="nilai">0812-3456-7890</p>
+                    <label class="label" for="hpPenerima">No. HP :</label>
+                    <input class="nilai nilai-input" id="hpPenerima" type="tel" inputmode="tel"
+                           placeholder="cth: 0812-3456-7890" value="0812-3456-7890" />
                 </div>
             </div>
 
@@ -100,7 +106,7 @@
                     </button>
                 </div>
 
-                <a class="kembali" href="#" onclick="history.back(); return false;">‹ Kembali ke Pengiriman</a>
+                <a class="kembali" href="#" onclick="history.back(); return false;">‹ Kembali ke Produk</a>
             </div>
         </div>
 
@@ -146,9 +152,60 @@
         </div>
     </main>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <p>© 2026 Gadbox. All rights reserved.</p>
+    
+<footer class="gadbox-footer">
+        <div class="footer-grid">
+
+            <!-- KOLOM 1: TENTANG GADBOX -->
+            <div class="footer-tentang">
+                <a class="footer-brand" href="#">
+                    <img src="icons/bag.svg" alt="Gadbox">
+                        Gadbox
+                    </a>
+                <p class="footer-deskripsi">
+                    Temukan berbagai pilihan smartphone dengan kualitas terbaik
+                    dan harga terpercaya hanya di Gadbox.
+                </p>
+            </div>
+
+            <!-- KOLOM 2: NAVIGASI -->
+            <div class="footer-navigasi">
+                <h3 class="footer-judul">
+                    <img src="icons/menu.svg" alt="">
+                    Navigasi
+                </h3>
+                <ul class="footer-nav">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="iphone.html">iPhone</a></li>
+                    <li><a href="samsung.html">Samsung Galaxy</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="#">Wishlist</a></li>
+                </ul>
+            </div>
+
+            <!-- KOLOM 3: HUBUNGI KAMI -->
+            <div class="footer-hubungi">
+                <h3 class="footer-judul">
+                    <img src="icons/headset.svg" alt="">
+                    Hubungi Kami
+                </h3>
+                <ul class="footer-kontak">
+                    <li>
+                        <img src="icons/instagram.svg" alt="">
+                        <a href="https://www.instagram.com" target="_blank">
+                            @gadbox.id</a>
+                    </li>
+                    <li>
+                        <img src="icons/email.svg" alt="">
+                        <a href="https://mail.google.com/mail/u/0/" target="_blank">info@gadbox.id</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bawah">
+            &copy; 2026 Gadbox. All Rights Reserved.
+        </div>
     </footer>
 
     <script>
@@ -216,6 +273,7 @@
     // 4. Tombol Bayar Sekarang
     document.getElementById('btn-bayar').addEventListener('click', function() {
         const metode = document.querySelector('.metode-item.active .metode-nama').textContent;
+
         alert(
             'Pembayaran berhasil!\n\n' +
             'Produk   : ' + order.nama + '\n' +

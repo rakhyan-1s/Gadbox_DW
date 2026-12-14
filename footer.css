@@ -1,0 +1,216 @@
+
+/* ============================================================
+   FOOTER GADBOX
+   Satu desain digunakan di semua halaman.
+
+   - Desktop/tablet : 3 kolom
+   - HP             : disusun vertikal
+   ============================================================ */
+
+.gadbox-footer {
+    background-color: #29245C;
+    color: #FFFFFF;
+    font-family: inherit;
+    margin-top: 40px;
+    padding: 46px 40px 0;
+    box-sizing: border-box;
+}
+
+/* --- 3 KOLOM UTAMA --- */
+.gadbox-footer .footer-grid {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1.2fr;
+    gap: 40px;
+    align-items: start;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ---------- KOLOM 1: TENTANG GADBOX ---------- */
+.gadbox-footer .footer-brand {
+    font-size: 34px;
+    font-weight: bold;
+    color: #FFFFFF;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1;
+    margin-bottom: 14px;
+}
+
+.gadbox-footer .footer-brand img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+.gadbox-footer .footer-deskripsi {
+    color: #E5E7F0;
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: 340px;
+    margin: 0;
+}
+
+/* ---------- JUDUL KOLOM ---------- */
+.gadbox-footer .footer-judul {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #FFFFFF;
+    margin: 0 0 16px;
+}
+
+.gadbox-footer .footer-judul img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+/* ---------- KOLOM 2: NAVIGASI ---------- */
+.gadbox-footer .footer-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.gadbox-footer .footer-nav li {
+    margin-bottom: 10px;
+}
+
+.gadbox-footer .footer-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #E5E7F0;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+.gadbox-footer .footer-nav a:hover {
+    color: #A78BFA;
+    text-decoration: none;
+}
+
+.gadbox-footer .footer-nav a::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid #A78BFA;
+    border-right: 2px solid #A78BFA;
+    transform: rotate(45deg);
+    flex: 0 0 auto;
+}
+
+/* ---------- KOLOM 3: HUBUNGI KAMI ---------- */
+.gadbox-footer .footer-kontak {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.gadbox-footer .footer-kontak li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    color: #E5E7F0;
+    font-size: 15px;
+}
+
+.gadbox-footer .footer-kontak a {
+    color: #E5E7F0;
+    text-decoration: none;
+}
+
+.gadbox-footer .footer-kontak a:hover {
+    color: #A78BFA;
+    text-decoration: none;
+}
+
+.gadbox-footer .footer-kontak img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+/* ---------- BAGIAN COPYRIGHT ---------- */
+.gadbox-footer .footer-bawah {
+    border-top: 1px solid rgba(167, 139, 250, 0.35);
+    text-align: center;
+    color: #E5E7F0;
+    font-size: 14px;
+    padding: 22px 0 26px;
+    margin-top: 40px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ============================================================
+   RESPONSIVE TABLET
+   ============================================================ */
+@media screen and (max-width: 950px) {
+
+    .gadbox-footer {
+        padding: 40px 24px 0;
+    }
+
+    .gadbox-footer .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px 40px;
+    }
+
+    .gadbox-footer .footer-tentang {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE HP
+   ============================================================ */
+@media screen and (max-width: 700px) {
+
+    .gadbox-footer {
+        padding: 36px 18px 0;
+        margin-top: 28px;
+    }
+
+    .gadbox-footer .footer-grid {
+        display: block;
+    }
+
+    .gadbox-footer .footer-tentang {
+        margin-bottom: 30px;
+    }
+
+    .gadbox-footer .footer-navigasi {
+        margin-bottom: 30px;
+    }
+
+    .gadbox-footer .footer-brand {
+        font-size: 28px;
+    }
+
+    .gadbox-footer .footer-brand img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .gadbox-footer .footer-deskripsi {
+        font-size: 14px;
+    }
+
+    .gadbox-footer .footer-bawah {
+        font-size: 13px;
+        padding: 18px 0 22px;
+        margin-top: 30px;
+    }
+}
