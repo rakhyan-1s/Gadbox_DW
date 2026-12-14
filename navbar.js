@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (wishlistItem) {
         wishlistItem.addEventListener('click', function(e) {
             e.preventDefault();
-            alert('Halaman Wishlist masih dalam pengembangan.');
+           <a class="nav-link" href="wishlist.html"> Wishlist</a>
         });
     }
 });
@@ -95,7 +95,7 @@ document.querySelectorAll('.navbar > a.nav-link').forEach(function(link) {
     if (link.textContent.trim() === 'Wishlist') {
         link.addEventListener('click', function(e) {
             e.preventDefault();
-            alert('Halaman Wishlist masih dalam pengembangan.');
+            <a class="nav-link" href="wishlist.html"> Wishlist</a>
         });
     }
 });
