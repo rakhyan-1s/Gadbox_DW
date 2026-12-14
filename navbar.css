@@ -7,7 +7,11 @@
      yang menang untuk tampilan HP.
    ============================================================ */
 
-/* --- TOMBOL HAMBURGER ( disembunyikan di desktop ) --- */
+
+html {
+    scroll-behavior: smooth;
+}
+   /* --- TOMBOL HAMBURGER ( disembunyikan di desktop ) --- */
 .nav-hamburger {
     display: none;
     border: none;

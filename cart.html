@@ -6,6 +6,7 @@
     <title>Gadbox - Keranjang Belanja</title>
     <link rel="stylesheet" href="cart.css">
     <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="footer.css">
 </head>
 <body>
     
@@ -63,13 +64,7 @@
             <div id="cart-list"></div>
             <div class="cart-footer">
                 <button type="button" class="btn-hapus" id="btn-hapus">
-                    <svg class="ikon-hapus" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 7h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        <path d="M10 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        <path d="M14 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                    <img src="icons/trash.svg" alt="Hapus">
                     Hapus Produk Terpilih
                 </button>
 
@@ -81,7 +76,63 @@
         </div>
     </main>
 
-    <script src="cart.js"></script>
+    
+<footer class="gadbox-footer">
+        <div class="footer-grid">
+
+            <!-- KOLOM 1: TENTANG GADBOX -->
+            <div class="footer-tentang">
+                <a class="footer-brand" href="#">
+                    <img src="icons/bag.svg" alt="Gadbox">
+                        Gadbox
+                    </a>
+                <p class="footer-deskripsi">
+                    Temukan berbagai pilihan smartphone dengan kualitas terbaik
+                    dan harga terpercaya hanya di Gadbox.
+                </p>
+            </div>
+
+            <!-- KOLOM 2: NAVIGASI -->
+            <div class="footer-navigasi">
+                <h3 class="footer-judul">
+                    <img src="icons/menu.svg" alt="">
+                    Navigasi
+                </h3>
+                <ul class="footer-nav">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="iphone.html">iPhone</a></li>
+                    <li><a href="samsung.html">Samsung Galaxy</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="#">Wishlist</a></li>
+                </ul>
+            </div>
+
+            <!-- KOLOM 3: HUBUNGI KAMI -->
+            <div class="footer-hubungi">
+                <h3 class="footer-judul">
+                    <img src="icons/headset.svg" alt="">
+                    Hubungi Kami
+                </h3>
+                <ul class="footer-kontak">
+                    <li>
+                        <img src="icons/instagram.svg" alt="">
+                        <a href="https://www.instagram.com" target="_blank">
+                            @gadbox.id</a>
+                    </li>
+                    <li>
+                        <img src="icons/email.svg" alt="">
+                        <a href="https://mail.google.com/mail/u/0/" target="_blank">info@gadbox.id</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bawah">
+            &copy; 2026 Gadbox. All Rights Reserved.
+        </div>
+    </footer>
+
+<script src="cart.js"></script>
     <script src="search.js"></script>
     <script src="navbar.js"></script>
 </body>
