@@ -21,23 +21,23 @@
 const produkIndex = [
     { nama: "samsung",            halaman: "samsung.html",        kata: "samsung galaxy" },
     { nama: "iphone",            halaman: "iphone.html",         kata: "iphone apple hp" },
-    { nama: "galaxy a56",         halaman: "galaxy-sA56-5G.html",  kata: "samsung galaxy a56 5g" },
-    { nama: "galaxy s25",         halaman: "galaxy-s25.html",      kata: "samsung galaxy s25" },
-    { nama: "galaxy s25+",        halaman: "galaxy-s25+.html",     kata: "samsung galaxy s25 plus +" },
-    { nama: "galaxy s25 ultra",   halaman: "galaxy-s25-ultra.html",kata: "samsung galaxy s25 ultra" },
-    { nama: "galaxy s26",         halaman: "galaxy-s26.html",      kata: "samsung galaxy s26" },
-    { nama: "galaxy s26+",        halaman: "galaxy-s26+ .html",    kata: "samsung galaxy s26 plus +" },
-    { nama: "galaxy s26 ultra",   halaman: "galaxy-s26-ultra.html",kata: "samsung galaxy s26 ultra" },
-    { nama: "galaxy z flip 7",    halaman: "galaxy-z-flip-7.html", kata: "samsung galaxy z flip 7 lipat" },
-    { nama: "galaxy z fold 7",    halaman: "galaxy-z-fold-7.html", kata: "samsung galaxy z fold 7 lipat" },
-    { nama: "iphone 11 pro",      halaman: "iphone-11-pro.html",  kata: "iphone apple 11 pro" },
-    { nama: "iphone 13",          halaman: "iphone-13.html",       kata: "iphone apple 13" },
-    { nama: "iphone 14",          halaman: "iphone-14.html",       kata: "iphone apple 14" },
-    { nama: "iphone 15",          halaman: "iphone-15.html",       kata: "iphone apple 15" },
-    { nama: "iphone 15 pro",      halaman: "iphone-15-pro.html",    kata: "iphone apple 15 pro" },
-    { nama: "iphone 16 pro",      halaman: "iphone-16-pro.html",    kata: "iphone apple 16 pro" },
-    { nama: "iphone 16 pro max",  halaman: "iphone-16-pro-max.html", kata: "iphone apple 16 pro max" },
-    { nama: "iphone 17 pro",      halaman: "iphone-17-pro.html",    kata: "iphone apple 17 pro" }
+    { nama: "galaxy a56",         halaman: "samsung/galaxy-sA56-5G.html",  kata: "samsung galaxy a56 5g" },
+    { nama: "galaxy s25",         halaman: "samsung/galaxy-s25.html",      kata: "samsung galaxy s25" },
+    { nama: "galaxy s25+",        halaman: "samsung/galaxy-s25+.html",     kata: "samsung galaxy s25 plus +" },
+    { nama: "galaxy s25 ultra",   halaman: "samsung/galaxy-s25-ultra.html",kata: "samsung galaxy s25 ultra" },
+    { nama: "galaxy s26",         halaman: "samsung/galaxy-s26.html",      kata: "samsung galaxy s26" },
+    { nama: "galaxy s26+",        halaman: "samsung/galaxy-s26+ .html",    kata: "samsung galaxy s26 plus +" },
+    { nama: "galaxy s26 ultra",   halaman: "samsung/galaxy-s26-ultra.html",kata: "samsung galaxy s26 ultra" },
+    { nama: "galaxy z flip 7",    halaman: "samsung/galaxy-z-flip-7.html", kata: "samsung galaxy z flip 7 lipat" },
+    { nama: "galaxy z fold 7",    halaman: "samsung/galaxy-z-fold-7.html", kata: "samsung galaxy z fold 7 lipat" },
+    { nama: "iphone 11 pro",      halaman: "ip/iphone-11-pro.html",  kata: "iphone apple 11 pro" },
+    { nama: "iphone 13",          halaman: "ip/iphone-13.html",       kata: "iphone apple 13" },
+    { nama: "iphone 14",          halaman: "ip/iphone-14.html",       kata: "iphone apple 14" },
+    { nama: "iphone 15",          halaman: "ip/iphone-15.html",       kata: "iphone apple 15" },
+    { nama: "iphone 15 pro",      halaman: "ip/iphone-15-pro.html",    kata: "iphone apple 15 pro" },
+    { nama: "iphone 16 pro",      halaman: "ip/iphone-16-pro.html",    kata: "iphone apple 16 pro" },
+    { nama: "iphone 16 pro max",  halaman: "ip/iphone-16-pro-max.html", kata: "iphone apple 16 pro max" },
+    { nama: "iphone 17 pro",      halaman: "ip/iphone-17-pro.html",    kata: "iphone apple 17 pro" }
 ];
 
 // Format lama (nama persis -> halaman) tetap dipakai Enter/doSearch
@@ -91,7 +91,7 @@ produkIndex.forEach(p => { routes[p.nama] = p.halaman; });
 
         // Nama persis dulu (mis. "samsung" -> katalog Samsung)
         if (routes[query]) {
-            window.location.href = routes[query];
+            window.location.href = pathHalaman(routes[query]);
             return;
         }
 
@@ -100,11 +100,11 @@ produkIndex.forEach(p => { routes[p.nama] = p.halaman; });
 
         if (cocok.length === 1) {
             // hanya 1 hasil -> langsung buka halaman produknya
-            window.location.href = cocok[0].halaman;
+            window.location.href = pathHalaman(cocok[0].halaman);
         } else if (cocok.length > 1) {
             // banyak hasil -> ke katalog mereknya biar bisa dipilih
             const cariiPhone = cocok.some(p => p.nama.startsWith('iphone'));
-            window.location.href = (cariiPhone && !query.includes('galaxy')) ? 'iphone.html' : 'samsung.html';
+            window.location.href = (cariiPhone && !query.includes('galaxy')) ? pathHalaman('iphone.html') : pathHalaman('samsung.html');
         } else {
             alert('Produk "' + query + '" tidak ditemukan.');
         }
@@ -158,3 +158,10 @@ produkIndex.forEach(p => { routes[p.nama] = p.halaman; });
         if (!form.contains(e.target)) sembunyikan();
     });
 })();
+
+/* Restrukturisasi folder: halaman detail sekarang ada di subfolder
+   ip/ & samsung/. Menuju halaman di root perlu awalan "../" dari sana. */
+function pathHalaman(hal) {
+    var diSubfolder = /\/(ip|samsung)\//.test(window.location.pathname);
+    return (diSubfolder ? '../' : '') + hal;
+}

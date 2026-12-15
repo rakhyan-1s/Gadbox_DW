@@ -43,12 +43,19 @@ document.addEventListener('DOMContentLoaded', function() {
         .map(a => `<a href="${a.getAttribute('href')}">${a.textContent.trim()}</a>`)
         .join('');
 
+    // Restrukturisasi folder: dari halaman di subfolder (ip/, samsung/)
+    // menuju halaman root perlu "../" di depan.
+    function pathHalaman(hal) {
+        var diSubfolder = /\/(ip|samsung)\//.test(window.location.pathname);
+        return (diSubfolder ? '../' : '') + hal;
+    }
+
     menu.innerHTML =
-        `<a class="nav-mobile-item" href="Home.html">${ikon.home}<span>Home</span></a>` +
+        `<a class="nav-mobile-item" href="${pathHalaman('Home.html')}">${ikon.home}<span>Home</span></a>` +
         `<div class="nav-mobile-item" id="nav-mobile-kategori">${ikon.kategori}<span>Category</span>${ikon.chevron}</div>` +
         `<div class="nav-mobile-sub">${subLinks}</div>` +
-        `<a class="nav-mobile-item" href="cart.html">${ikon.keranjang}<span>Cart</span></a>` +
-        `<a class="halaman-wishlist nav-mobile-item" href="#">${ikon.wishlist}<span>Wishlist</span></a>`;
+        `<a class="nav-mobile-item" href="${pathHalaman('cart.html')}">${ikon.keranjang}<span>Cart</span></a>` +
+        `<a class="halaman-wishlist nav-mobile-item" href="${pathHalaman('wishlist.html')}">${ikon.wishlist}<span>Wishlist</span></a>`;
 
     navbar.appendChild(menu);
 
@@ -79,23 +86,5 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Wishlist masih belum ada halamannya -> kasih tahu, jangan diam saja
-    const wishlistItem = menu.querySelector('.halaman-wishlist');
-    if (wishlistItem) {
-        wishlistItem.addEventListener('click', function(e) {
-            e.preventDefault();
-            alert('Halaman Wishlist masih dalam pengembangan.');
-        });
-    }
 });
 
-// Wishlist: file wishlist.html belum ada. Semua link Wishlist
-// (nav atas desktop & menu mobile) menampilkan pemberitahuan.
-document.querySelectorAll('.navbar > a.nav-link').forEach(function(link) {
-    if (link.textContent.trim() === 'Wishlist') {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            alert('Halaman Wishlist masih dalam pengembangan.');
-        });
-    }
-});

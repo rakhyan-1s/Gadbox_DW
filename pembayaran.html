@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gadbox - Pembayaran</title>
-    <link rel="stylesheet" href="bayar.css">
-    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="css/bayar.css">
+    <link rel="stylesheet" href="css/navbar.css">
 </head>
 <body>
     <!-- BAGIAN NAVBAR (sama kayak page produk) -->
@@ -33,7 +33,7 @@
         </div>
 
         <a class="nav-link" href="cart.html">Cart</a>
-        <a class="nav-link" href="#">Wishlist</a>
+        <a class="nav-link" href="wishlist.html">Wishlist</a>
     </nav>
 
     <!-- BAGIAN UTAMA CHECKOUT -->
@@ -120,7 +120,7 @@
                 <div class="ringkasan-isi">
                     <!-- Item produk (diisi otomatis dari page produk) -->
                     <div class="item-produk">
-                        <img id="pesanan-gambar" src="image/aipong17pro-removebg-preview.png" alt="Produk">
+                        <img id="pesanan-gambar" src="assets/images/aipong17pro-removebg-preview.png" alt="Produk">
                         <div class="item-info">
                             <p class="item-nama" id="pesanan-nama">iPhone 17 Pro</p>
                             <p class="item-ket" id="pesanan-ket">256 GB | Cosmic Orange</p>
@@ -159,7 +159,7 @@
             <!-- KOLOM 1: TENTANG GADBOX -->
             <div class="footer-tentang">
                 <a class="footer-brand" href="#">
-                    <img src="icons/bag.svg" alt="Gadbox">
+                    <img src="assets/icons/bag.svg" alt="Gadbox">
                         Gadbox
                     </a>
                 <p class="footer-deskripsi">
@@ -171,7 +171,7 @@
             <!-- KOLOM 2: NAVIGASI -->
             <div class="footer-navigasi">
                 <h3 class="footer-judul">
-                    <img src="icons/menu.svg" alt="">
+                    <img src="assets/icons/menu.svg" alt="">
                     Navigasi
                 </h3>
                 <ul class="footer-nav">
@@ -179,24 +179,24 @@
                     <li><a href="iphone.html">iPhone</a></li>
                     <li><a href="samsung.html">Samsung Galaxy</a></li>
                     <li><a href="cart.html">Cart</a></li>
-                    <li><a href="#">Wishlist</a></li>
+                    <li><a href="wishlist.html">Wishlist</a></li>
                 </ul>
             </div>
 
             <!-- KOLOM 3: HUBUNGI KAMI -->
             <div class="footer-hubungi">
                 <h3 class="footer-judul">
-                    <img src="icons/headset.svg" alt="">
+                    <img src="assets/icons/headset.svg" alt="">
                     Hubungi Kami
                 </h3>
                 <ul class="footer-kontak">
                     <li>
-                        <img src="icons/instagram.svg" alt="">
+                        <img src="assets/icons/instagram.svg" alt="">
                         <a href="https://www.instagram.com" target="_blank">
                             @gadbox.id</a>
                     </li>
                     <li>
-                        <img src="icons/email.svg" alt="">
+                        <img src="assets/icons/email.svg" alt="">
                         <a href="https://mail.google.com/mail/u/0/" target="_blank">info@gadbox.id</a>
                     </li>
                 </ul>
@@ -251,7 +251,10 @@
     const total = order.harga + ongkir;
     const jumlahTeks = order.jumlah ? ' × ' + order.jumlah : ' × 1';
 
-    document.getElementById('pesanan-gambar').src = order.gambar;
+    // path lama 'image/...' (data tersimpan sebelum restrukturisasi) ikut disesuaikan
+    document.getElementById('pesanan-gambar').src =
+        order.gambar.replace(/^(\.\.\/)+/, '')
+        .replace(/^image\//, 'assets/images/');
     document.getElementById('pesanan-nama').textContent = order.nama;
     document.getElementById('pesanan-ket').textContent = order.kapasitas + (order.warna ? ' | ' + order.warna : '');
     document.getElementById('pesanan-harga').textContent = formatRupiah(order.harga);
@@ -292,8 +295,8 @@
     </script>
 
     <!-- SCRIPT SEARCH BAR (live search + riwayat, dipakai semua halaman) -->
-    <script src="search.js"></script>
+    <script src="js/search.js"></script>
     <!-- SCRIPT NAVBAR RESPONSIVE (hamburger) -->
-    <script src="navbar.js"></script>
+    <script src="js/navbar.js"></script>
 </body>
 </html>
