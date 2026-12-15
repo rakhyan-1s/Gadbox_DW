@@ -110,7 +110,6 @@ body {
     display: block;
 }
 
-/* SEARCH HISTORY */
 .search-history {
     display: none;
     position: absolute;
@@ -124,8 +123,6 @@ body {
     display: block;
 }
 
-/* ================= KERANJANG BELANJA ================= */
-
 .cart-container {
     max-width: 1560px;
     margin: auto;
@@ -134,7 +131,6 @@ body {
     overflow: hidden;
 }
 
-/* JUDUL */
 .cart-judul {
     margin-bottom: 22px;
 }
@@ -150,7 +146,6 @@ body {
     color: #666;
 }
 
-/* KARTU */
 .cart-kartu {
     background-color: white;
     border: 1px solid #E5E7EB;
@@ -159,8 +154,6 @@ body {
     padding: 24px 28px;
 }
 
-/* HEADER DAN BARIS PRODUK */
-/* Menggunakan pembagian kolom yang sama agar sejajar */
 .cart-header,
 .cart-item {
     display: grid;

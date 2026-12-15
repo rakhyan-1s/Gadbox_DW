@@ -218,12 +218,6 @@ body {
     color: #000000;
 }
 
-
-/* ============================================================
-   RESPONSIVE — tablet & HP
-   Grid kartu produk menyesuaikan lebar layar supaya
-   tidak ada kartu yang terpotong di layar sempit.
-   ============================================================ */
 @media screen and (max-width: 900px) {
     .kategori-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -262,7 +256,7 @@ body {
         padding: 14px 4px;
         gap: 10px;
         border-radius: 10px;
-        min-width: 0;                 /* wajib: biar track grid ga kepotong */
+        min-width: 0;                
     }
 
     .kategori-item img {
@@ -284,7 +278,6 @@ body {
         font-size: 22px;
     }
 
-    /* Judul halaman kategori ga lagi numpuk jadi 3 baris */
     .kategorii-judul,
     h1 {
         font-size: 24px;

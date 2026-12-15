@@ -1,22 +1,6 @@
-/* ============================================================
-   KERANJANG BELANJA (cart.js)
-   Perbaikan bug:
-   - Tidak ada lagi data contoh/demo saat keranjang kosong.
-   - Tombol "Lanjut ke Pengiriman" kini WAJIB dicek dulu:
-     * Keranjang kosong          -> alert + kembali ke Home.html
-     * Tidak ada barang dicentang -> alert (tetap di keranjang)
-   - Data pembayaran hanya berasal dari barang yang benar-benar
-     dipilih dari keranjang (bukan riwayat produk yang pernah
-     dibuka).
-   Fitur lama yang tetap: centang per item, pilih semua,
-   ubah jumlah + / −, hapus satu, hapus yang terpilih.
-   ============================================================ */
-
 // Baca isi keranjang dari localStorage (tanpa data demo lagi)
 let cart = JSON.parse(localStorage.getItem('gadbox_cart')) || [];
 
-// Restrukturisasi folder: barang lama yang tersimpan dengan path
-// 'image/...' dipetakan otomatis ke lokasi baru 'assets/images/...'
 cart = cart.map(function (i) {
     if (i && i.gambar) i.gambar = i.gambar.replace(/^(\.\.\/)+/, '')
                           .replace(/^image\//, 'assets/images/');
@@ -31,27 +15,15 @@ function formatRupiah(angka) {
     return 'Rp ' + angka.toLocaleString('id-ID');
 }
 
-// =========================
-// 1. GAMBAR DAFTAR ITEM + HITUNG TOTAL
-// =========================
 function render() {
 
-    // Keranjang kosong -> tampilkan pesan, total Rp 0
     if (cart.length === 0) {
         listEl.innerHTML = '<p class="cart-kosong">Keranjang Anda masih kosong.<br>Silakan pilih produk favorit Anda dulu.</p>';
         totalEl.textContent = 'Rp 0';
 
-        // WAJIB: simpan juga ke localStorage. Kalau tidak, barang yang
-        // barusan dihapus akan muncul lagi saat halaman di-refresh.
         localStorage.setItem('gadbox_cart', '[]');
-
-        // Kosongkan juga pesanan lama yang tidak valid,
-        // biar pembayaran tidak memakai data zaman dulu
         localStorage.removeItem('gadbox_order');
 
-        // Keranjang kosong -> tombol bawah tidak ada gunanya,
-        // sembunyikan biar tidak membingungkan (muncul lagi otomatis
-        // begitu ada barang di keranjang)
         var btnHapus = document.getElementById('btn-hapus');
         var btnLanjut = document.getElementById('btn-lanjut');
         if (btnHapus) btnHapus.style.display = 'none';
@@ -59,7 +31,6 @@ function render() {
         return;
    }
 
-    // Ada barang -> pastikan tombol terlihat lagi
     var btnHapus2 = document.getElementById('btn-hapus');
     var btnLanjut2 = document.getElementById('btn-lanjut');
     if (btnHapus2) btnHapus2.style.display = '';
@@ -88,14 +59,12 @@ function render() {
 
             '<p class="item-subtotal">' + formatRupiah(item.harga * item.jumlah) + '</p>' +
 
-            // Ikon tempat sampah dari folder icons
             '<button type="button" class="item-hapus" data-index="' + i + '" title="Hapus">' +
                 '<img src="assets/icons/trash.svg" alt="Hapus" class="ikon-hapus">' +
             '</button>' +
         '</div>';
     }).join('');
 
-    // Total = subtotal barang yang dicentang saja
     let total = 0;
     cart.forEach(function(item) {
         if (item.dicentang) total += item.harga * item.jumlah;
@@ -108,11 +77,7 @@ function render() {
 
 render();
 
-// =========================
-// 2. INTERAKSI: + / − / CENTANG / HAPUS SATU
-// =========================
 listEl.addEventListener('click', function(e) {
-    // closest() = naik ke elemen tombolnya, walau yang diklik ikon SVG di dalamnya
     const target = e.target.closest('button');
     if (!target) return;
 
@@ -136,7 +101,6 @@ listEl.addEventListener('click', function(e) {
     }
 });
 
-// Checkbox per item
 listEl.addEventListener('change', function(e) {
     if (e.target.classList.contains('item-cek')) {
         cart[Number(e.target.dataset.index)].dicentang = e.target.checked;
@@ -144,43 +108,32 @@ listEl.addEventListener('change', function(e) {
     }
 });
 
-// Checkbox pilih semua
 pilihSemuaEl.addEventListener('change', function() {
     cart.forEach(function(item) { item.dicentang = pilihSemuaEl.checked; });
     render();
 });
 
-// Tombol hapus produk terpilih
 document.getElementById('btn-hapus').addEventListener('click', function() {
     cart = cart.filter(function(item) { return !item.dicentang; });
     pilihSemuaEl.checked = false;
     render();
 });
 
-// =========================
-// 3. LANJUT KE PENGIRIMAN (perbaikan bug utama)
-// =========================
-// Tombol ini adalah <a href="pembayaran.html">, jadi WAJIB
-// e.preventDefault() dulu. Kalau tidak, browser tetap pindah ke
-// pembayaran walau alert sudah muncul -> data lama kepakai lagi.
 document.getElementById('btn-lanjut').addEventListener('click', function(e) {
-    e.preventDefault();                      // kunci gerak dulu, mau diapain dilarang pindah halaman
-
-    // Keranjang kosong beneran -> alert + balik ke Home
+    e.preventDefault();                      
+    
     if (cart.length === 0) {
         alert('Keranjang Anda kosong. Silakan pilih produk dulu.');
-        window.location.href = 'Home.html';   // balik ke Home, bukan pembayaran
+        window.location.href = 'Home.html';   // balik ke Home
         return;
     }
 
-    // Ada barang tapi tidak ada yang dicentang -> alert, tetap di sini
-    const terpilih = cart.filter(function(item) { return item.dicentang; });
+        const terpilih = cart.filter(function(item) { return item.dicentang; });
     if (terpilih.length === 0) {
         alert('Pilih dulu produk yang mau dibayar.');
         return;
     }
 
-    // Pesanan = gabungan barang terpilih (dipisah koma)
     const namaGabungan = terpilih.map(function(item) {
         return item.nama + ' (' + item.kapasitas + ')' + (terpilih.length > 1 ? ' × ' + item.jumlah : '');
     }).join(', ');
@@ -197,10 +150,9 @@ document.getElementById('btn-lanjut').addEventListener('click', function(e) {
         gambar: terpilih[0].gambar,
         jumlah: terpilih.reduce(function(n, item) { return n + item.jumlah; }, 0),
         kunciList: terpilih.map(function(item) { return item.kunci; }),   // buat dicek lagi di pembayaran
-        dariCart: true     // tanda bahwa pesanan ini benar dari keranjang
+        dariCart: true     // tanda bahwa pesanan benar 
     };
 
-    // Simpan buat halaman pembayaran, BARU boleh pindah halaman
     localStorage.setItem('gadbox_order', JSON.stringify(pesanan));
     window.location.href = 'pembayaran.html';
 });

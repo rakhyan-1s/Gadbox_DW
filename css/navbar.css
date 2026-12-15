@@ -1,17 +1,7 @@
-/* ============================================================
-   NAVBAR RESPONSIVE (HAMBURGER MENU)
-   - Desktop (> 768px): tidak ada perubahan, navbar seperti awal.
-   - HP (<= 768px): hanya Logo + Search + tombol Hamburger.
-     Menu Home / Category / Cart / Wishlist pindah ke hamburger.
-   - File ini dimuat SETELAH css halaman, jadi aturan di sini
-     yang menang untuk tampilan HP.
-   ============================================================ */
-
-
 html {
     scroll-behavior: smooth;
 }
-   /* --- TOMBOL HAMBURGER ( disembunyikan di desktop ) --- */
+
 .nav-hamburger {
     display: none;
     border: none;
@@ -31,9 +21,6 @@ html {
     display: block;
 }
 
-/* --- MENU MOBILE (basis, di luar media query) ---
-   Harus display:none juga di desktop, karena menu ini
-   selalu dibuat oleh navbar.js di semua ukuran layar. */
 .nav-mobile-menu {
     display: none;
     position: absolute;
@@ -47,24 +34,16 @@ html {
     z-index: 999;
 }
 
-/* ============================================================
-   TAMPILAN HP
-   ============================================================ */
 @media screen and (max-width: 768px) {
 
-    /* Dua baris yang rapi:
-       baris 1: Logo ......... (kanan) Hamburger
-       baris 2: Search bar full lebar */
     .navbar {
         flex-wrap: wrap !important;
-        position: relative;          /* jangkar buat menu yang turun */
+        position: relative;          /* menu yang turun */
         gap: 10px 12px;
         padding: 10px 14px !important;
         row-gap: 10px;
     }
 
-    /* Link & dropdown yang ada di bar atas disembunyikan
-       (pindah ke dalam hamburger menu, digerakkan navbar.js) */
     .navbar > .nav-link,
     .navbar > .dropdown-kategori {
         display: none !important;
@@ -74,11 +53,10 @@ html {
         font-size: 26px;
         white-space: nowrap;
         order: 0;
-        flex: 1 1 auto;              /* dorong hamburger ke kanan */
+        flex: 1 1 auto;        
         min-width: 0;
     }
 
-    /* Search bar turun ke baris kedua, memenuhi lebar layar */
     .search-form {
         order: 2;
         flex: 1 1 100% !important;
@@ -87,7 +65,6 @@ html {
         margin: 0;
     }
 
-    /* Tombol hamburger di baris pertama, paling kanan */
     .nav-hamburger {
         display: flex;
         order: 1;
@@ -98,13 +75,10 @@ html {
         background-color: #F1EEFA;
     }
 
-    /* --- MENU YANG TURUN DARI HAMBURGER ---
-       (aturan dasar sudah di atas, di sini cukup .open) --- */
     .nav-mobile-menu.open {
         display: block;
     }
 
-    /* Satu baris menu = ikon + tulisan */
     .nav-mobile-item {
         display: flex;
         align-items: center;
@@ -131,7 +105,6 @@ html {
         color: #7357C8;
     }
 
-    /* Panah kecil di item Category (buka-tutup sub menu) */
     .nav-mobile-item .chevron {
         margin-left: auto;
         transition: transform 0.2s ease;
@@ -141,7 +114,6 @@ html {
         transform: rotate(180deg);
     }
 
-    /* Sub-menu iPhone / Samsung Galaxy (tersembunyi sampai Category diklik) */
     .nav-mobile-sub {
         display: none;
         padding-left: 44px;
