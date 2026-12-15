@@ -1,12 +1,3 @@
-
-/* ============================================================
-   FOOTER GADBOX
-   Satu desain digunakan di semua halaman.
-
-   - Desktop/tablet : 3 kolom
-   - HP             : disusun vertikal
-   ============================================================ */
-
 .gadbox-footer {
     background-color: #29245C;
     color: #FFFFFF;
@@ -16,7 +7,6 @@
     box-sizing: border-box;
 }
 
-/* --- 3 KOLOM UTAMA --- */
 .gadbox-footer .footer-grid {
     display: grid;
     grid-template-columns: 2.2fr 1fr 1.2fr;
@@ -26,7 +16,6 @@
     margin: 0 auto;
 }
 
-/* ---------- KOLOM 1: TENTANG GADBOX ---------- */
 .gadbox-footer .footer-brand {
     font-size: 34px;
     font-weight: bold;
@@ -54,7 +43,6 @@
     margin: 0;
 }
 
-/* ---------- JUDUL KOLOM ---------- */
 .gadbox-footer .footer-judul {
     display: flex;
     align-items: center;
@@ -72,7 +60,6 @@
     flex: 0 0 auto;
 }
 
-/* ---------- KOLOM 2: NAVIGASI ---------- */
 .gadbox-footer .footer-nav {
     list-style: none;
     padding: 0;
@@ -108,7 +95,6 @@
     flex: 0 0 auto;
 }
 
-/* ---------- KOLOM 3: HUBUNGI KAMI ---------- */
 .gadbox-footer .footer-kontak {
     list-style: none;
     padding: 0;
@@ -141,7 +127,6 @@
     flex: 0 0 auto;
 }
 
-/* ---------- BAGIAN COPYRIGHT ---------- */
 .gadbox-footer .footer-bawah {
     border-top: 1px solid rgba(167, 139, 250, 0.35);
     text-align: center;
@@ -154,9 +139,6 @@
     margin-right: auto;
 }
 
-/* ============================================================
-   RESPONSIVE TABLET
-   ============================================================ */
 @media screen and (max-width: 950px) {
 
     .gadbox-footer {
@@ -173,9 +155,6 @@
     }
 }
 
-/* ============================================================
-   RESPONSIVE HP
-   ============================================================ */
 @media screen and (max-width: 700px) {
 
     .gadbox-footer {

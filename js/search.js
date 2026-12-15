@@ -1,23 +1,3 @@
-/* ============================================================
-   LIVE SEARCH (dipakai semua halaman lewat <script src>)
-   Fitur:
-   1. LIVE SEARCH: saat user mengetik, langsung tampilkan
-      produk yang cocok SEBAGIAN. Contoh: "sams" -> semua Samsung,
-      "Samsung S25" -> Galaxy S25 (pencocokan per kata + alias brand).
-   2. Riwayat pencarian tetap ada (maks. 5, klik = cari lagi).
-   3. Klik hasil live search -> langsung ke halaman produknya.
-   4. Enter / tombol cari -> cari seperti sebelumnya.
-   5. Tidak ada yang cocok -> pesan "Produk tidak ditemukan".
-
-   Cara pasang (sudah dipasang otomatis oleh script update):
-   <form id="searchForm"> <input id="searchInput">
-   <ul id="searchHistory">
-   ============================================================ */
-
-// Indeks pencarian: nama tampilan -> halaman tujuan.
-// "kata" = kata kunci tambahan biar "samsung s25" bisa nemu
-// "galaxy s25" (Samsung = Galaxy, Apple = iPhone).
-// Kalau nambah halaman produk baru, cukup tambah 1 baris di sini.
 const produkIndex = [
     { nama: "samsung",            halaman: "samsung.html",        kata: "samsung galaxy" },
     { nama: "iphone",            halaman: "iphone.html",         kata: "iphone apple hp" },
@@ -40,7 +20,6 @@ const produkIndex = [
     { nama: "iphone 17 pro",      halaman: "ip/iphone-17-pro.html",    kata: "iphone apple 17 pro" }
 ];
 
-// Format lama (nama persis -> halaman) tetap dipakai Enter/doSearch
 const routes = {};
 produkIndex.forEach(p => { routes[p.nama] = p.halaman; });
 
@@ -49,10 +28,8 @@ produkIndex.forEach(p => { routes[p.nama] = p.halaman; });
     const input = document.getElementById('searchInput');
     const historyBox = document.getElementById('searchHistory');
 
-    // Halaman tanpa form pencarian -> tidak usah jalan
     if (!form || !input || !historyBox) return;
 
-    // Kotak yang sama dipakai untuk riwayat DAN hasil live search
     function sembunyikan() {
         historyBox.style.display = 'none';
     }
@@ -68,14 +45,11 @@ produkIndex.forEach(p => { routes[p.nama] = p.halaman; });
         localStorage.setItem('history', JSON.stringify(history));
     }
 
-    /* Cari produk yang cocok.
-       Semua kata yang diketik harus ada di nama/kata kunci produk.
-       Contoh: "samsung s25" -> cocok "galaxy s25" (samsung = alias galaxy). */
     function cariProduk(kataKunci) {
         const kunci = kataKunci.trim().toLowerCase();
         if (!kunci) return [];
 
-        const kata2 = kunci.split(/\s+/);   // "samsung s25" -> ["samsung", "s25"]
+        const kata2 = kunci.split(/\s+/);   // "samsung s25" = ["samsung", "s25"]
 
         return produkIndex.filter(p => {
             const gabungan = (p.nama + ' ' + p.kata).toLowerCase();
@@ -88,21 +62,15 @@ produkIndex.forEach(p => { routes[p.nama] = p.halaman; });
         if (!query) return;
 
         simpanHistory(query);
-
-        // Nama persis dulu (mis. "samsung" -> katalog Samsung)
         if (routes[query]) {
             window.location.href = pathHalaman(routes[query]);
             return;
         }
 
-        // Kalau tidak persis, cari sebagian.
         const cocok = cariProduk(query);
-
         if (cocok.length === 1) {
-            // hanya 1 hasil -> langsung buka halaman produknya
             window.location.href = pathHalaman(cocok[0].halaman);
         } else if (cocok.length > 1) {
-            // banyak hasil -> ke katalog mereknya biar bisa dipilih
             const cariiPhone = cocok.some(p => p.nama.startsWith('iphone'));
             window.location.href = (cariiPhone && !query.includes('galaxy')) ? pathHalaman('iphone.html') : pathHalaman('samsung.html');
         } else {
@@ -110,11 +78,9 @@ produkIndex.forEach(p => { routes[p.nama] = p.halaman; });
         }
     };
 
-    /* ---------- LIVE SEARCH: tampil saat mengetik ---------- */
     input.addEventListener('input', function () {
         const kata = input.value.trim().toLowerCase();
 
-        // Kosong -> kembali tampilkan riwayat (kalau ada)
         if (!kata) {
             tampilkanRiwayat();
             return;
@@ -132,7 +98,6 @@ produkIndex.forEach(p => { routes[p.nama] = p.halaman; });
         ).join(''));
     });
 
-    /* ---------- RIWAYAT PENCARIAN (fitur lama, tetap ada) ---------- */
     function tampilkanRiwayat() {
         const history = JSON.parse(localStorage.getItem('history')) || [];
         if (history.length === 0) {
@@ -146,14 +111,12 @@ produkIndex.forEach(p => { routes[p.nama] = p.halaman; });
 
     input.addEventListener('focus', tampilkanRiwayat);
 
-    /* ---------- ENTER = cari (fitur lama) ---------- */
     form.addEventListener('submit', function (e) {
         e.preventDefault();
         sembunyikan();
         doSearch(input.value);
     });
 
-    /* ---------- Klik di luar -> tutup ---------- */
     document.addEventListener('click', function (e) {
         if (!form.contains(e.target)) sembunyikan();
     });

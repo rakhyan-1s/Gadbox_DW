@@ -9,24 +9,19 @@
     <link rel="stylesheet" href="css/footer.css">
 </head>
 <body>
-    <!-- BAGIAN NAVBAR (sama kayak page produk) -->
+    
     <nav class="navbar">
         <a class="navbar-brand" href="Home.html">Gadbox</a>
 
-        <!-- Search Bar + riwayat pencarian -->
         <form class="search-form" role="search" id="searchForm" autocomplete="off">
-            <input class="search-box" type="search" placeholder="Search" aria-label="Search" id="searchInput"/>
-            <!-- Dropdown untuk History Pencarian -->
+            <input class="search-box" type="search" placeholder="Search" aria-label="Search" id="searchInput"/> 
             <ul id="searchHistory" class="search-history"></ul>
         </form>
 
         <a class="nav-link" href="Home.html">Home</a>
-
-        <!-- Khusus Dropdown Category Utama -->
         <div class="dropdown-kategori">
             <a class="nav-link" style="cursor: pointer"> Category ▾ </a>
 
-            <!-- List Menu Dropdown Utama -->
             <ul class="dropdown-menu-custom">
                 <li><a href="iphone.html">iPhone</a></li>
                 <li><a href="samsung.html">Samsung Galaxy</a></li>
@@ -36,16 +31,9 @@
         <a class="nav-link" href="cart.html">Cart</a>
         <a class="nav-link" href="wishlist.html">Wishlist</a>
     </nav>
-
-    <!-- BAGIAN UTAMA CHECKOUT -->
+    
     <main class="bayar-container">
-
-        <!-- KOLOM KIRI: PENGIRIMAN + METODE BAYAR -->
         <div class="bayar-kiri">
-
-            <!-- Kartu Informasi Pengiriman -->
-            <!-- Sekarang berupa kolom input: Nama Penerima, Alamat, No. HP
-                 bisa diketik & diedit langsung oleh pengguna. -->
             <div class="kartu">
                 <h2 class="kartu-judul">Informasi Pengiriman</h2>
 
@@ -69,7 +57,7 @@
                 </div>
             </div>
 
-            <!-- Kartu Metode Pembayaran -->
+            
             <div class="kartu">
                 <h2 class="kartu-judul">Metode Pembayaran</h2>
 
@@ -111,7 +99,7 @@
             </div>
         </div>
 
-        <!-- KOLOM KANAN: RINGKASAN PESANAN -->
+        
         <div class="bayar-kanan">
             <div class="kartu ringkasan">
                 <div class="ringkasan-header">
@@ -119,7 +107,7 @@
                 </div>
 
                 <div class="ringkasan-isi">
-                    <!-- Item produk (diisi otomatis dari page produk) -->
+                    
                     <div class="item-produk">
                         <img id="pesanan-gambar" src="assets/images/aipong17pro-removebg-preview.png" alt="Produk">
                         <div class="item-info">
@@ -157,7 +145,6 @@
 <footer class="gadbox-footer">
         <div class="footer-grid">
 
-            <!-- KOLOM 1: TENTANG GADBOX -->
             <div class="footer-tentang">
                 <a class="footer-brand" href="#">
                     <img src="assets/icons/bag.svg" alt="Gadbox">
@@ -169,7 +156,6 @@
                 </p>
             </div>
 
-            <!-- KOLOM 2: NAVIGASI -->
             <div class="footer-navigasi">
                 <h3 class="footer-judul">
                     <img src="assets/icons/menu.svg" alt="">
@@ -184,7 +170,6 @@
                 </ul>
             </div>
 
-            <!-- KOLOM 3: HUBUNGI KAMI -->
             <div class="footer-hubungi">
                 <h3 class="footer-judul">
                     <img src="assets/icons/headset.svg" alt="">
@@ -210,19 +195,8 @@
     </footer>
 
     <script>
-    // ============================================================
-    // 1. BACA PESANAN + VALIDASI (perbaikan bug data lama)
-    // ============================================================
-    // Dulu: kalau pembayaran.html dibuka langsung, dipakai data
-    // cadangan iPhone 17 Pro -> data lama/bohong ikut kepakai.
-    // Sekarang: tanpa data cadangan. Kalau tidak ada pesanan sah
-    // (dari "Beli Sekarang" atau dari keranjang), pengguna
-    // langsung dilempar balik ke Home + data kotor dibersihkan.
     const order = JSON.parse(localStorage.getItem('gadbox_order'));
 
-    // Pesanan dari keranjang: pastikan semua barangnya MASIH ada di
-    // keranjang sekarang. Kalau ada yang sudah dihapus setelah tombol
-    // "Lanjut" dipencet, pesanan ini tidak sah lagi -> lempar ke Home.
     let orderSah = false;
     if (order && order.nama && order.harga) {
         if (order.dariCart && order.kunciList) {
@@ -230,29 +204,25 @@
             const kunciCart = isiCart.map(function(item) { return item.kunci; });
             orderSah = order.kunciList.every(function(k) { return kunciCart.indexOf(k) !== -1; });
         } else {
-            orderSah = true;   // dari "Beli Sekarang" -> sah
+            orderSah = true;
         }
     }
 
     if (!orderSah) {
         alert('Belum ada produk yang dipilih. Silakan pilih produk dulu.');
-        localStorage.removeItem('gadbox_order');   // bersihkan sisa data lama
-        window.location.replace('Home.html');     // jangan bisa klik "back" balik sini
-        throw new Error('Tidak ada pesanan yang valid.');   // stop script ini di sini
+        localStorage.removeItem('gadbox_order');   
+        window.location.replace('Home.html');     
+        throw new Error('Tidak ada pesanan yang valid.');   
     }
 
     function formatRupiah(angka) {
         return 'Rp ' + angka.toLocaleString('id-ID');
     }
 
-    // ============================================================
-    // 2. ISI RINGKASAN PESANAN
-    // ============================================================
     const ongkir = 25000;
     const total = order.harga + ongkir;
     const jumlahTeks = order.jumlah ? ' × ' + order.jumlah : ' × 1';
 
-    // path lama 'image/...' (data tersimpan sebelum restrukturisasi) ikut disesuaikan
     document.getElementById('pesanan-gambar').src =
         order.gambar.replace(/^(\.\.\/)+/, '')
         .replace(/^image\//, 'assets/images/');
@@ -264,7 +234,6 @@
     document.getElementById('ringkasan-ongkir').textContent = formatRupiah(ongkir);
     document.getElementById('ringkasan-total').textContent = formatRupiah(total);
 
-    // 3. Pilih metode pembayaran (klik kartu -> jadi aktif)
     const metodeItems = document.querySelectorAll('.metode-item');
 
     metodeItems.forEach(item => {
@@ -274,19 +243,25 @@
         });
     });
 
-    // 4. Tombol Bayar Sekarang
-    document.getElementById('btn-bayar').addEventListener('click', function() {
-        const metode = document.querySelector('.metode-item.active .metode-nama').textContent;
 
-        alert(
-            'Pembayaran berhasil!\n\n' +
-            'Produk   : ' + order.nama + '\n' +
-            'Metode   : ' + metode + '\n' +
-            'Total    : ' + formatRupiah(total) + '\n\n' +
-            'Terima kasih sudah berbelanja di Gadbox.'
-        );
+document.getElementById('btn-bayar').addEventListener('click', function() {
+    const metode = document.querySelector('.metode-item.active .metode-nama').textContent;
 
-        // Pesanan selesai: bersihkan order + keranjang, lalu balik ke Home
+    const nama = document.getElementById('namaPenerima').value;
+    const alamat = document.getElementById('alamatPenerima').value;
+    const hp = document.getElementById('hpPenerima').value;
+
+    alert(
+        'Pembayaran berhasil!\n\n' +
+        'Nama Penerima : ' + nama + '\n' +
+        'Alamat        : ' + alamat + '\n' +
+        'No. HP        : ' + hp + '\n\n' +
+        'Produk        : ' + order.nama + '\n' +
+        'Metode        : ' + metode + '\n' +
+        'Total         : ' + formatRupiah(total) + '\n\n' +
+        'Terima kasih sudah berbelanja di Gadbox.'
+    );
+    
         localStorage.removeItem('gadbox_order');
         const sisaCart = (JSON.parse(localStorage.getItem('gadbox_cart')) || [])
             .filter(item => !item.dicentang);   // barang yang tidak dibayar tetap ada
@@ -295,9 +270,7 @@
     });
     </script>
 
-    <!-- SCRIPT SEARCH BAR (live search + riwayat, dipakai semua halaman) -->
     <script src="js/search.js"></script>
-    <!-- SCRIPT NAVBAR RESPONSIVE (hamburger) -->
     <script src="js/navbar.js"></script>
 </body>
 </html>

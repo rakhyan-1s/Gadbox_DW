@@ -440,9 +440,6 @@ body {
         padding: 12px 25px;
     }
 
-    /* --- BANNER di HP: jangan lagi teks menimpa gambar.
-       Gambar di atas, teks & tombol menyusul di bawahnya,
-       jadi tidak ada yang terpotong di layar sempit. --- */
     .banner {
         margin: 0 8px;
     }

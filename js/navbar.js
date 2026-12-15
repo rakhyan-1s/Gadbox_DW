@@ -1,20 +1,8 @@
-/* ============================================================
-   NAVBAR RESPONSIVE (HAMBURGER MENU) - JAVASCRIPT
-   - Membuat tombol hamburger + menu mobile secara otomatis
-     untuk setiap halaman yang punya .navbar.
-   - Desktop: tidak mengubah apa pun.
-   - HP: tombol p toggle menu; Category punya sub-menu klik sendiri
-     (dropdown hover tidak enak dipakai di HP).
-   - Script ini jalan setelah DOM selesai, aman dipasang di <head>
-     atau akhir <body>.
-   ============================================================ */
-
 document.addEventListener('DOMContentLoaded', function() {
 
     const navbar = document.querySelector('.navbar');
-    if (!navbar) return;                     // halaman tanpa navbar -> diam
+    if (!navbar) return;                     
 
-    /* Ikon SVG (gaya sama dengan icons/ : stroke ungu) */
     const ikon = {
         hamburger: '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
         home:      '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -24,7 +12,6 @@ document.addEventListener('DOMContentLoaded', function() {
         chevron:   '<svg class="chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     };
 
-    /* ----- 1. TOMBOL HAMBURGER ----- */
     const tombol = document.createElement('button');
     tombol.type = 'button';
     tombol.className = 'nav-hamburger';
@@ -33,18 +20,13 @@ document.addEventListener('DOMContentLoaded', function() {
     tombol.innerHTML = ikon.hamburger;
     navbar.appendChild(tombol);
 
-    /* ----- 2. MENU MOBILE ----- */
     const menu = document.createElement('div');
     menu.className = 'nav-mobile-menu';
 
-    // Sub-menu Category diambil dari dropdown desktop yang sudah ada,
-    // jadi kalau nanti kategori ditambah, hamburger ikut otomatis.
     const subLinks = [...navbar.querySelectorAll('.dropdown-menu-custom a')]
         .map(a => `<a href="${a.getAttribute('href')}">${a.textContent.trim()}</a>`)
         .join('');
 
-    // Restrukturisasi folder: dari halaman di subfolder (ip/, samsung/)
-    // menuju halaman root perlu "../" di depan.
     function pathHalaman(hal) {
         var diSubfolder = /\/(ip|samsung)\//.test(window.location.pathname);
         return (diSubfolder ? '../' : '') + hal;
@@ -59,7 +41,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     navbar.appendChild(menu);
 
-    /* ----- 3. BUKA-TUTUP MENU ----- */
     function toggleMenu(force) {
         const buka = (force !== undefined) ? force : !menu.classList.contains('open');
         menu.classList.toggle('open', buka);
@@ -71,12 +52,10 @@ document.addEventListener('DOMContentLoaded', function() {
         toggleMenu();
     });
 
-    // Klik di luar -> menu tertutup
     document.addEventListener('click', function(e) {
         if (!navbar.contains(e.target)) toggleMenu(false);
     });
 
-    // Sub-menu Category: klik untuk buka-tutup (di HP tidak pakai hover)
     const kategoriItem = menu.querySelector('#nav-mobile-kategori');
     const subMenu = menu.querySelector('.nav-mobile-sub');
     if (kategoriItem && subMenu) {

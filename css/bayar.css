@@ -2,14 +2,12 @@ html {
     scroll-behavior: smooth;
 }
 
-/* RESET */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Biar ga muncul buletan abu-abu pas link/tombol dipencet */
 * {
     -webkit-tap-highlight-color: transparent;
 }
@@ -29,7 +27,6 @@ body {
     color: #29245C;
 }
 
-/* NAVBAR (sama kayak produk.css) */
 .navbar {
     display: flex;
     align-items: center;
@@ -73,7 +70,6 @@ body {
     color: #7357C8;
 }
 
-/* DROPDOWN KATEGORI */
 .dropdown-kategori {
     position: relative;
 }
@@ -112,7 +108,6 @@ body {
     display: block;
 }
 
-/* SEARCH HISTORY */
 .search-history {
     display: none;
     position: absolute;
@@ -126,7 +121,6 @@ body {
     display: block;
 }
 
-/* ================= KONTEN UTAMA CHECKOUT ================= */
 .bayar-container {
     display: flex;
     gap: 24px;
@@ -147,7 +141,6 @@ body {
     width: 38%;
 }
 
-/* --- KARTU PUTIH --- */
 .kartu {
     background-color: white;
     border-radius: 16px;
@@ -163,7 +156,6 @@ body {
     border-bottom: 1px solid #E5E7EB;
 }
 
-/* --- BARIS DATA PENGIRIMAN --- */
 .baris-data {
     display: flex;
     gap: 8px;
@@ -180,10 +172,6 @@ body {
     color: #666;
 }
 
-/* --- INPUT DALAM KARTU PENGIRIMAN ---
-   Kolom isian Nama Penerima / Alamat / No. HP: tampil menyatu
-   dengan desain kartu (garis bawah tipis, tanpa kotak tebal),
-   sisa baris tetap seperti sebelumnya. */
 .baris-data .nilai-input {
     flex: 1;
     min-width: 0;                /* biar bisa menyusut di layar HP */
@@ -207,7 +195,6 @@ body {
     color: #29245C;
 }
 
-/* --- PILIHAN METODE PEMBAYARAN (2x2) --- */
 .metode-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -231,13 +218,11 @@ body {
     border-color: #7357C8;
 }
 
-/* Kartu yang dipilih: border ungu + bayangan tipis */
 .metode-item.active {
     border: 2px solid #7357C8;
     box-shadow: 0 2px 8px rgba(115, 87, 200, 0.15);
 }
 
-/* Bulatan radio di kiri */
 .radio {
     width: 20px;
     height: 20px;
@@ -247,7 +232,6 @@ body {
     border-radius: 50%;
 }
 
-/* Radio yang dipilih: penuh ungu dengan titik putih di tengah */
 .metode-item.active .radio {
     border-color: #7357C8;
     background-color: #7357C8;
@@ -284,7 +268,6 @@ body {
     line-height: 1.4;
 }
 
-/* --- LINK KEMBALI --- */
 .kembali {
     display: inline-block;
     margin-top: 18px;
@@ -297,13 +280,11 @@ body {
     color: #29245C;
 }
 
-/* ================= RINGKASAN PESANAN ================= */
 .ringkasan {
     padding: 0;
     overflow: hidden;
 }
 
-/* Kepala ungu gelap */
 .ringkasan-header {
     background-color: #29245C;
     padding: 18px 24px;
@@ -318,7 +299,6 @@ body {
     padding: 24px;
 }
 
-/* --- ITEM PRODUK --- */
 .item-produk {
     display: flex;
     align-items: center;
@@ -367,7 +347,6 @@ body {
     color: #666;
 }
 
-/* --- BARIS SUBTOTAL & ONGKIR --- */
 .ringkasan-baris {
     display: flex;
     justify-content: space-between;
@@ -376,7 +355,6 @@ body {
     margin-bottom: 10px;
 }
 
-/* --- KOTAK TOTAL (lavender) --- */
 .total-box {
     display: flex;
     justify-content: space-between;
@@ -398,7 +376,6 @@ body {
     color: #7357C8;
 }
 
-/* --- TOMBOL BAYAR --- */
 .btn-bayar {
     width: 100%;
     padding: 16px 10px;
@@ -416,7 +393,7 @@ body {
     background-color: #29245C;
 }
 
-/* ================= FOOTER ================= */
+/*  Footer  */
 .footer {
     text-align: center;
     padding: 18px;
@@ -426,7 +403,6 @@ body {
     margin-top: 30px;
 }
 
-/* ================= RESPONSIVE (layar HP: susun ke bawah) ================= */
 @media screen and (max-width: 768px) {
     .bayar-container {
         flex-direction: column;
@@ -442,8 +418,6 @@ body {
         grid-template-columns: 1fr;
     }
 
-    /* Kartu Pengiriman di HP: label di atas, input di bawahnya
-       (label "Nama Penerima :" tidak lagi memotong lebar input) */
     .baris-data {
         flex-direction: column;
         gap: 4px;
