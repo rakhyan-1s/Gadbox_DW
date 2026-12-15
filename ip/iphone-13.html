@@ -4,82 +4,86 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gadbox - iPhone 15</title>
-    <link rel="stylesheet" href="produk.css" />
-    <link rel="stylesheet" href="navbar.css" />
-    <link rel="stylesheet" href="footer.css">
+    <title>Gadbox - iPhone 13</title>
+    <link rel="stylesheet" href="../css/produk.css" />
+    <link rel="stylesheet" href="../css/navbar.css" />
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/wishlist-hati.css">
   </head>
   <body>
     <nav class="navbar">
-      <a class="navbar-brand" href="Home.html">Gadbox</a>
+      <a class="navbar-brand" href="../Home.html">Gadbox</a>
+
       <form class="search-form" role="search" id="searchForm" autocomplete="off">
         <input class="search-box" type="search" placeholder="Search" aria-label="Search" id="searchInput"/>
         <ul id="searchHistory" class="search-history"></ul>
       </form>
-      <a class="nav-link" href="Home.html">Home</a>
+
+      <a class="nav-link" href="../Home.html">Home</a>
 
       <div class="dropdown-kategori">
-        <a class="nav-link" style="cursor: pointer"> Category ▾ </a>
+        <a class="nav-link" style="cursor: pointer">Category ▾</a>
         <ul class="dropdown-menu-custom">
           <li class="sub-dropdown-kategori">
-            <a href="iphone.html">iPhone</a>
+            <a href="../iphone.html">iPhone</a>
           </li>
           <li class="sub-dropdown-kategori">
-            <a href="samsung.html">Samsung Galaxy</a>
+            <a href="../samsung.html">Samsung Galaxy</a>
           </li>
         </ul>
       </div>
-      <a class="nav-link" href="cart.html">Cart</a>
-      <a class="nav-link" href="#">Wishlist</a>
+
+      <a class="nav-link" href="../cart.html">Cart</a>
+      <a class="nav-link" href="../wishlist.html">Wishlist</a>
     </nav>
 
     <main class="produk-container">
       <div class="produk-kiri">
         <img
           id="gambar-produk"
-          src="image/iphone15-black.png"
+          src="../assets/images/iphone-13-pink.png"
           class="img-main-product"
-          alt="iPhone 15"
+          alt="iPhone 13"
         />
 
         <div class="spesifikasi-produk">
           <h3>Spesifikasi Utama</h3>
-          <div class="spesifikasi-grid">
 
+          <div class="spesifikasi-grid">
             <div class="spesifikasi-item">
-              <img src="icons/layar.svg" alt="Layar" />
+              <img src="../assets/icons/layar.svg" alt="Layar" />
               <div>
                 <h4>Layar</h4>
-                <p>6,1 inci Super Retina XDR OLED, 2556 × 1179 piksel</p>
+                <p>6,1 inci Super Retina XDR OLED</p>
               </div>
             </div>
 
             <div class="spesifikasi-item">
-              <img src="icons/kamera.svg" alt="Kamera" />
+              <img src="../assets/icons/kamera.svg" alt="Kamera" />
               <div>
                 <h4>Kamera</h4>
-                <p>48 MP utama + 12 MP Ultra Wide, kamera depan 12 MP</p>
+                <p>Dual Camera 12 MP</p>
               </div>
             </div>
 
             <div class="spesifikasi-item">
-              <img src="icons/baterai.svg" alt="Baterai" />
+              <img src="../assets/icons/baterai.svg" alt="Baterai" />
               <div>
                 <h4>Baterai</h4>
-                <p>Hingga 20 jam pemutaran video</p>
+                <p>Hingga 19 jam pemutaran video</p>
               </div>
             </div>
 
             <div class="spesifikasi-item">
-              <img src="icons/chipset.svg" alt="Chipset" />
+              <img src="../assets/icons/chipset.svg" alt="Chipset" />
               <div>
                 <h4>Chipset</h4>
-                <p>Apple A16 Bionic</p>
+                <p>Apple A15 Bionic</p>
               </div>
             </div>
 
             <div class="spesifikasi-item">
-              <img src="icons/penyimpanan.svg" alt="Penyimpanan" />
+              <img src="../assets/icons/penyimpanan.svg" alt="Penyimpanan" />
               <div>
                 <h4>Penyimpanan</h4>
                 <p>128 GB / 256 GB / 512 GB</p>
@@ -87,28 +91,25 @@
             </div>
 
             <div class="spesifikasi-item">
-              <img src="icons/os.svg" alt="Sistem Operasi" />
+              <img src="../assets/icons/os.svg" alt="Sistem Operasi" />
               <div>
                 <h4>Sistem Operasi</h4>
-                <p>iOS 26 (kompatibel)</p>
+                <p>iOS 15 (saat diluncurkan)</p>
               </div>
             </div>
-
           </div>
         </div>
       </div>
 
       <div class="produk-kanan">
-        <h1 class="judul" id="judul">iPhone 15</h1>
+        <h1 class="judul" id="judul">iPhone 13</h1>
 
-        <p class="sku">SKU: GBX-IP15-128-001</p>
+        <p class="sku">SKU: IP13-001</p>
 
-        <h2 class="harga" id="harga">14499000</h2>
-
+        <h2 class="harga" id="harga">Rp7.500.000</h2>
         <p>atau</p>
-
         <p class="cicilan" id="cicilan">
-          604125/bln. untuk 24 bln.*
+          Rp312.500/bln. untuk 24 bln.*
         </p>
 
         <div class="pilihan-warna">
@@ -117,52 +118,59 @@
           <div class="warna-row">
             <button
               class="btn-warna active"
-              data-gambar="image/iphone15-black.png"
-              style="background-color: #292929;"
-              title="Black">
+              data-gambar="../assets/images/iphone-13-pink.png"
+              style="background-color: #E8C4CB;"
+              title="Pink">
             </button>
 
             <button
               class="btn-warna"
-              data-gambar="image/iphone15-blue.png"
-              style="background-color: #A9C6E8;"
+              data-gambar="../assets/images/iphone-13-blue.png"
+              style="background-color: #7898B8;"
               title="Blue">
             </button>
 
             <button
               class="btn-warna"
-              data-gambar="image/iphone15-green.png"
-              style="background-color: #B8D8C0;"
-              title="Green">
+              data-gambar="../assets/images/iphone-13-midnight.png"
+              style="background-color: #252A32;"
+              title="Midnight">
             </button>
           </div>
 
           <div class="warna-row">
             <button
               class="btn-warna"
-              data-gambar="image/iphone15-yellow.png"
-              style="background-color: #F4E5A2;"
-              title="Yellow">
+              data-gambar="../assets/images/iphone-13-starlight.png"
+              style="background-color: #E9E5D9;"
+              title="Starlight">
             </button>
 
             <button
               class="btn-warna"
-              data-gambar="image/iphone15-pink.png"
-              style="background-color: #F3C5D2;"
-              title="Pink">
+              data-gambar="../assets/images/iphone-13-green.png"
+              style="background-color: #829B8B;"
+              title="Green">
+            </button>
+
+            <button
+              class="btn-warna"
+              data-gambar="../assets/images/iphone-13-red.png"
+              style="background-color: #B83232;"
+              title="Product Red">
             </button>
           </div>
         </div>
 
         <div class="pilihan-kapasitas">
           <p class="label-kapasitas">Kapasitas</p>
-          <div class="kapasitas-row">
 
+          <div class="kapasitas-row">
             <button
               type="button"
               class="btn-subtle btn-kapasitas active"
               data-kapasitas="128"
-              data-harga="14499000">
+              data-harga="7500000">
               128 GB
             </button>
 
@@ -170,7 +178,7 @@
               type="button"
               class="btn-subtle btn-kapasitas"
               data-kapasitas="256"
-              data-harga="16999000">
+              data-harga="8200000">
               256 GB
             </button>
 
@@ -178,16 +186,15 @@
               type="button"
               class="btn-subtle btn-kapasitas"
               data-kapasitas="512"
-              data-harga="16749000">
+              data-harga="9000000">
               512 GB
             </button>
-
           </div>
         </div>
 
         <div class="tombol-pembelian">
-          <a href="cart.html" class="btn-keranjang">Tambah ke Keranjang</a>
-          <a href="pembayaran.html" class="btn-beli">Beli Sekarang</a>
+          <a href="../cart.html" class="btn-keranjang">Tambah ke Keranjang</a>
+          <a href="../pembayaran.html" class="btn-beli">Beli Sekarang</a>
         </div>
       </div>
     </main>
@@ -199,7 +206,7 @@
             <!-- KOLOM 1: TENTANG GADBOX -->
             <div class="footer-tentang">
                 <a class="footer-brand" href="#">
-                    <img src="icons/bag.svg" alt="Gadbox">
+                    <img src="../assets/icons/bag.svg" alt="Gadbox">
                         Gadbox
                     </a>
                 <p class="footer-deskripsi">
@@ -211,32 +218,32 @@
             <!-- KOLOM 2: NAVIGASI -->
             <div class="footer-navigasi">
                 <h3 class="footer-judul">
-                    <img src="icons/menu.svg" alt="">
+                    <img src="../assets/icons/menu.svg" alt="">
                     Navigasi
                 </h3>
                 <ul class="footer-nav">
                     <li><a href="#">Home</a></li>
-                    <li><a href="iphone.html">iPhone</a></li>
-                    <li><a href="samsung.html">Samsung Galaxy</a></li>
-                    <li><a href="cart.html">Cart</a></li>
-                    <li><a href="#">Wishlist</a></li>
+                    <li><a href="../iphone.html">iPhone</a></li>
+                    <li><a href="../samsung.html">Samsung Galaxy</a></li>
+                    <li><a href="../cart.html">Cart</a></li>
+                    <li><a href="../wishlist.html">Wishlist</a></li>
                 </ul>
             </div>
 
             <!-- KOLOM 3: HUBUNGI KAMI -->
             <div class="footer-hubungi">
                 <h3 class="footer-judul">
-                    <img src="icons/headset.svg" alt="">
+                    <img src="../assets/icons/headset.svg" alt="">
                     Hubungi Kami
                 </h3>
                 <ul class="footer-kontak">
                     <li>
-                        <img src="icons/instagram.svg" alt="">
+                        <img src="../assets/icons/instagram.svg" alt="">
                         <a href="https://www.instagram.com" target="_blank">
                             @gadbox.id</a>
                     </li>
                     <li>
-                        <img src="icons/email.svg" alt="">
+                        <img src="../assets/icons/email.svg" alt="">
                         <a href="https://mail.google.com/mail/u/0/" target="_blank">info@gadbox.id</a>
                     </li>
                 </ul>
@@ -248,8 +255,9 @@
         </div>
     </footer>
 
-<script src="produk.js"></script>
-      <script src="search.js"></script>
-    <script src="navbar.js"></script>
+<script src="../js/produk.js"></script>
+    <script src="../js/wishlist.js"></script>
+      <script src="../js/search.js"></script>
+    <script src="../js/navbar.js"></script>
 </body>
 </html>

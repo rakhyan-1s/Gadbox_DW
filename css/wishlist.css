@@ -1,0 +1,318 @@
+/* ============================================================
+   HALAMAN WISHLIST (wishlist.css)
+   Mengikuti gaya halaman Keranjang: kartu putih, border tipis,
+   sudut membulat, warna Gadbox (#29245C / #7357C8 / #F1EEFA).
+   ============================================================ */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* RESET (sama seperti cart.css — tanpa ini margin bawaan browser
+   mendorong navbar & isi halaman turun/geser) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus,
+a:focus-visible,
+a:active,
+button:focus,
+button:focus-visible,
+button:active {
+    outline: none;
+    box-shadow: none;
+}
+
+/* BODY */
+body {
+    background-color: white;
+    color: #29245C;
+}
+
+/* --- NAVBAR (sama seperti halaman lain: flex, putih) --- */
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 25px;
+    background-color: white;
+}
+
+.navbar-brand {
+    font-size: 40px;
+    font-weight: bold;
+    color: #29245C;
+    text-decoration: none;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.search-form {
+    flex: 1;
+}
+
+.search-box {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #29245C;
+    font-size: 16px;
+}
+
+.nav-link:hover {
+    color: #7357C8;
+}
+
+.dropdown-kategori {
+    position: relative;
+}
+
+.dropdown-menu-custom {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    min-width: 180px;
+    box-shadow: 0 2px 8px rgba(41, 36, 92, 0.15);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    z-index: 10;
+}
+
+.dropdown-kategori:hover .dropdown-menu-custom {
+    display: block;
+}
+
+.dropdown-menu-custom a {
+    display: block;
+    padding: 10px 15px;
+    color: #29245C;
+    text-decoration: none;
+}
+
+.dropdown-menu-custom a:hover {
+    background-color: #F1EEFA;
+    color: #7357C8;
+}
+
+/* --- LETAK HALAMAN (lebar & jarak sama seperti .cart-container) --- */
+.wishlist-container {
+    max-width: 1560px;
+    margin: auto;
+    padding: 30px 60px 50px;
+}
+
+/* --- JUDUL HALAMAN (ukuran & jarak sama seperti .cart-judul) --- */
+.wishlist-judul {
+    margin: 0 0 22px;
+}
+
+.wishlist-judul h1 {
+    margin: 0 0 4px;
+    font-size: 38px;
+    color: #29245C;              /* ungu gelap Gadbox */
+    font-weight: bold;
+}
+
+.wishlist-judul p {
+    margin: 0;
+    font-size: 18px;
+    color: #7357C8;               /* aksen ungu */
+}
+
+/* --- GRID KARTU PRODUK --- */
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* 3 kartu per baris di desktop */
+    gap: 24px;
+}
+
+/* --- KARTU PRODUK --- */
+.wishlist-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;   /* border tipis */
+    border-radius: 16px;          /* sudut membulat */
+    box-shadow: 0 2px 6px rgba(41, 36, 92, 0.08);   /* bayangan ringan */
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-width: 0;
+}
+
+/* Area gambar: background lembut #F1EEFA sesuai identitas Gadbox */
+.wishlist-gambar {
+    background: #F1EEFA;
+    border-radius: 12px;
+    padding: 18px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 14px;
+    position: relative;
+}
+
+.wishlist-gambar img {
+    width: 140px;
+    height: 150px;
+    object-fit: contain;
+    max-width: 100%;
+}
+
+/* Tombol hapus: pojok kanan atas gambar produk */
+.wishlist-hapus {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(41, 36, 92, 0.15);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.wishlist-hapus img {
+    width: 18px;
+    height: 18px;
+}
+
+.wishlist-hapus:hover {
+    background: #F1EEFA;
+}
+
+/* --- TEKS KARTU --- */
+.wishlist-nama {
+    margin: 0 0 4px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #29245C;
+    overflow-wrap: break-word;
+}
+
+.wishlist-varian {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: #666;
+}
+
+.wishlist-harga {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #7357C8;               /* aksen ungu Gadbox */
+}
+
+/* --- TOMBOL TAMBAH KE KERANJANG (pill ungu, full width) --- */
+.wishlist-tambah {
+    margin-top: auto;             /* selalu nempel di dasar kartu */
+    width: 100%;
+    padding: 12px 10px;
+    border: none;
+    border-radius: 999px;
+    background: #7357C8;          /* ungu Gadbox */
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+}
+
+.wishlist-tambah:hover {
+    opacity: 0.9;
+}
+
+/* --- KONDISI WISHLIST KOSONG --- */
+.wishlist-kosong {
+    grid-column: 1 / -1;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    box-shadow: 0 2px 6px rgba(41, 36, 92, 0.08);
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.wishlist-kosong p.utama {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #29245C;
+}
+
+.wishlist-kosong p.tambahan {
+    margin: 0;
+    font-size: 15px;
+    color: #666;
+}
+
+/* ============================================================
+   RESPONSIVE
+   Tablet : 2 kolom | HP : 1 kolom, kartu tetap rapi
+   ============================================================ */
+@media screen and (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .navbar-brand {
+        font-size: 28px;
+    }
+
+    .search-form {
+        order: 3;
+        flex-basis: 100%;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .wishlist-container {
+        padding: 20px 16px 40px;   /* sama seperti .cart-container */
+    }
+
+    .wishlist-judul h1 {
+        font-size: 28px;
+    }
+
+    .wishlist-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .wishlist-grid {
+        grid-template-columns: 1fr;   /* 1 kartu per baris di HP */
+        gap: 14px;
+    }
+
+    .wishlist-gambar img {
+        width: 120px;
+        height: 130px;
+    }
+
+    .wishlist-nama {
+        font-size: 16px;
+    }
+}

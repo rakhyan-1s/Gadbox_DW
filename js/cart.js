@@ -15,6 +15,14 @@
 // Baca isi keranjang dari localStorage (tanpa data demo lagi)
 let cart = JSON.parse(localStorage.getItem('gadbox_cart')) || [];
 
+// Restrukturisasi folder: barang lama yang tersimpan dengan path
+// 'image/...' dipetakan otomatis ke lokasi baru 'assets/images/...'
+cart = cart.map(function (i) {
+    if (i && i.gambar) i.gambar = i.gambar.replace(/^(\.\.\/)+/, '')
+                          .replace(/^image\//, 'assets/images/');
+    return i;
+});
+
 const listEl = document.getElementById('cart-list');
 const totalEl = document.getElementById('cart-total');
 const pilihSemuaEl = document.getElementById('pilihSemua');
@@ -82,7 +90,7 @@ function render() {
 
             // Ikon tempat sampah dari folder icons
             '<button type="button" class="item-hapus" data-index="' + i + '" title="Hapus">' +
-                '<img src="icons/trash.svg" alt="Hapus" class="ikon-hapus">' +
+                '<img src="assets/icons/trash.svg" alt="Hapus" class="ikon-hapus">' +
             '</button>' +
         '</div>';
     }).join('');

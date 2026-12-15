@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadbox - Wishlist</title>
+    <link rel="stylesheet" href="css/wishlist.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+
+    <!-- NAVBAR (sama seperti halaman lain) -->
+    <nav class="navbar">
+        <a class="navbar-brand" href="Home.html">Gadbox</a>
+
+        <form class="search-form" role="search" id="searchForm" autocomplete="off">
+            <input class="search-box" type="search" placeholder="Search" aria-label="Search" id="searchInput"/>
+            <ul id="searchHistory" class="search-history"></ul>
+        </form>
+
+        <a class="nav-link" href="Home.html">Home</a>
+
+        <div class="dropdown-kategori">
+            <a class="nav-link" style="cursor: pointer"> Category ▾ </a>
+            <ul class="dropdown-menu-custom">
+                <li><a href="iphone.html">iPhone</a></li>
+                <li><a href="samsung.html">Samsung Galaxy</a></li>
+            </ul>
+        </div>
+
+        <a class="nav-link" href="cart.html">Cart</a>
+        <a class="nav-link" href="wishlist.html">Wishlist</a>
+    </nav>
+
+    <!-- ISI HALAMAN WISHLIST -->
+    <main class="wishlist-container">
+
+        <div class="wishlist-judul">
+            <h1>Wishlist Saya</h1>
+            <p id="wishlist-count">0 produk tersimpan</p>
+        </div>
+
+        <!-- Kartu-kartu produk wishlist dirender oleh wishlist.js -->
+        <div class="wishlist-grid" id="wishlist-grid"></div>
+    </main>
+
+    <!-- FOOTER (sama seperti halaman lain) -->
+    <footer class="gadbox-footer">
+        <div class="footer-grid">
+
+            <!-- KOLOM 1: TENTANG GADBOX -->
+            <div class="footer-tentang">
+                <a class="footer-brand" href="Home.html">
+                    <img src="assets/icons/bag.svg" alt="Gadbox">
+                    Gadbox
+                </a>
+                <p class="footer-deskripsi">
+                    Temukan berbagai pilihan smartphone dengan kualitas terbaik
+                    dan harga terpercaya hanya di Gadbox.
+                </p>
+            </div>
+
+            <!-- KOLOM 2: NAVIGASI -->
+            <div class="footer-navigasi">
+                <h3 class="footer-judul">
+                    <img src="assets/icons/menu.svg" alt="">
+                    Navigasi
+                </h3>
+                <ul class="footer-nav">
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="iphone.html">iPhone</a></li>
+                    <li><a href="samsung.html">Samsung Galaxy</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="wishlist.html">Wishlist</a></li>
+                </ul>
+            </div>
+
+            <!-- KOLOM 3: HUBUNGI KAMI -->
+            <div class="footer-hubungi">
+                <h3 class="footer-judul">
+                    <img src="assets/icons/headset.svg" alt="">
+                    Hubungi Kami
+                </h3>
+                <ul class="footer-kontak">
+                    <li>
+                        <img src="assets/icons/instagram.svg" alt="">
+                        <a href="https://www.instagram.com" target="_blank">
+                            @gadbox.id</a>
+                    </li>
+                    <li>
+                        <img src="assets/icons/email.svg" alt="">
+                        <a href="https://mail.google.com/mail/u/0/" target="_blank">info@gadbox.id</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bawah">
+            &copy; 2026 Gadbox. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Penyimpanan wishlist dipakai bersama semua halaman -->
+    <script src="js/wishlist.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/navbar.js"></script>
+</body>
+</html>

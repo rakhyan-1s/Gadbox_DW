@@ -4,62 +4,63 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gadbox - Samsung Galaxy S26</title>
-    <link rel="stylesheet" href="produk.css" />
-    <link rel="stylesheet" href="navbar.css" />
-    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="../css/produk.css" />
+    <link rel="stylesheet" href="../css/navbar.css" />
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/wishlist-hati.css">
   </head>
   <body>
     <nav class="navbar">
-      <a class="navbar-brand" href="Home.html">Gadbox</a>
+      <a class="navbar-brand" href="../Home.html">Gadbox</a>
 
       <form class="search-form" role="search" id="searchForm" autocomplete="off">
         <input class="search-box" type="search" placeholder="Search" aria-label="Search" id="searchInput" />
         <ul id="searchHistory" class="search-history"></ul>
       </form>
 
-      <a class="nav-link" href="Home.html">Home</a>
+      <a class="nav-link" href="../Home.html">Home</a>
 
       <div class="dropdown-kategori">
         <a class="nav-link" style="cursor: pointer">Category ▾</a>
         <ul class="dropdown-menu-custom">
-          <li class="sub-dropdown-kategori"><a href="iphone.html">iPhone</a></li>
-          <li class="sub-dropdown-kategori"><a href="samsung.html">Samsung Galaxy</a></li>
+          <li class="sub-dropdown-kategori"><a href="../iphone.html">iPhone</a></li>
+          <li class="sub-dropdown-kategori"><a href="../samsung.html">Samsung Galaxy</a></li>
         </ul>
       </div>
 
-      <a class="nav-link" href="cart.html">Cart</a>
-      <a class="nav-link" href="#">Wishlist</a>
+      <a class="nav-link" href="../cart.html">Cart</a>
+      <a class="nav-link" href="../wishlist.html">Wishlist</a>
     </nav>
 
     <main class="produk-container">
       <div class="produk-kiri">
-        <img id="gambar-produk" src="image/Galaxy s26-biru.png" class="img-main-product" alt="Galaxy S26" />
+        <img id="gambar-produk" src="../assets/images/Galaxy s26-biru.png" class="img-main-product" alt="Galaxy S26" />
 
         <div class="spesifikasi-produk">
           <h3>Spesifikasi Utama</h3>
           <div class="spesifikasi-grid">
             <div class="spesifikasi-item">
-              <img src="icons/layar.svg" alt="Layar" />
+              <img src="../assets/icons/layar.svg" alt="Layar" />
               <div><h4>Layar</h4><p>6,3 inci FHD+ Dynamic AMOLED 2X, 120Hz</p></div>
             </div>
             <div class="spesifikasi-item">
-              <img src="icons/kamera.svg" alt="Kamera" />
+              <img src="../assets/icons/kamera.svg" alt="Kamera" />
               <div><h4>Kamera</h4><p>50 MP + 12 MP + 10 MP</p></div>
             </div>
             <div class="spesifikasi-item">
-              <img src="icons/baterai.svg" alt="Baterai" />
+              <img src="../assets/icons/baterai.svg" alt="Baterai" />
               <div><h4>Baterai</h4><p>4.300 mAh, Fast Charging 25W</p></div>
             </div>
             <div class="spesifikasi-item">
-              <img src="icons/chipset.svg" alt="Chipset" />
+              <img src="../assets/icons/chipset.svg" alt="Chipset" />
               <div><h4>Chipset</h4><p>Exynos 2600 (Octa-Core, 2 nm)</p></div>
             </div>
             <div class="spesifikasi-item">
-              <img src="icons/penyimpanan.svg" alt="Penyimpanan" />
+              <img src="../assets/icons/penyimpanan.svg" alt="Penyimpanan" />
               <div><h4>Penyimpanan</h4><p>12/256 GB / 12/512 GB</p></div>
             </div>
             <div class="spesifikasi-item">
-              <img src="icons/os.svg" alt="Sistem Operasi" />
+              <img src="../assets/icons/os.svg" alt="Sistem Operasi" />
               <div><h4>Sistem Operasi</h4><p>Android 16 (One UI 8.5)</p></div>
             </div>
           </div>
@@ -77,16 +78,16 @@
           <h3>Pilih Warna</h3>
 
           <div class="warna-row">
-            <button type="button" class="btn-warna active" data-gambar="image/Galaxy s26-biru.png" style="background-color: #a9cbe6" title="Sky Blue"></button>
+            <button type="button" class="btn-warna active" data-gambar="../assets/images/Galaxy s26-biru.png" style="background-color: #a9cbe6" title="Sky Blue"></button>
           </div>
           <div class="warna-row">
-            <button type="button" class="btn-warna" data-gambar="image/Galaxy s26-ungu.png" style="background-color: #6e5f9b" title="Cobalt Violet"></button>
+            <button type="button" class="btn-warna" data-gambar="../assets/images/Galaxy s26-ungu.png" style="background-color: #6e5f9b" title="Cobalt Violet"></button>
           </div>
           <div class="warna-row">
-            <button type="button" class="btn-warna" data-gambar="image/samsung-s26-putih.png" style="background-color: #eeeeee" title="White"></button>
+            <button type="button" class="btn-warna" data-gambar="../assets/images/samsung-s26-putih.png" style="background-color: #eeeeee" title="White"></button>
           </div>
           <div class="warna-row">
-            <button type="button" class="btn-warna" data-gambar="image/Galaxy s26-hitam.png" style="background-color: #1f1f21" title="Black"></button>
+            <button type="button" class="btn-warna" data-gambar="../assets/images/Galaxy s26-hitam.png" style="background-color: #1f1f21" title="Black"></button>
           </div>
         </div>
 
@@ -99,8 +100,8 @@
         </div>
 
         <div class="tombol-pembelian">
-          <a href="cart.html" class="btn-keranjang">Tambah ke Keranjang</a>
-          <a href="pembayaran.html" class="btn-beli">Beli Sekarang</a>
+          <a href="../cart.html" class="btn-keranjang">Tambah ke Keranjang</a>
+          <a href="../pembayaran.html" class="btn-beli">Beli Sekarang</a>
         </div>
       </div>
     </main>
@@ -112,7 +113,7 @@
             <!-- KOLOM 1: TENTANG GADBOX -->
             <div class="footer-tentang">
                 <a class="footer-brand" href="#">
-                    <img src="icons/bag.svg" alt="Gadbox">
+                    <img src="../assets/icons/bag.svg" alt="Gadbox">
                         Gadbox
                     </a>
                 <p class="footer-deskripsi">
@@ -124,32 +125,32 @@
             <!-- KOLOM 2: NAVIGASI -->
             <div class="footer-navigasi">
                 <h3 class="footer-judul">
-                    <img src="icons/menu.svg" alt="">
+                    <img src="../assets/icons/menu.svg" alt="">
                     Navigasi
                 </h3>
                 <ul class="footer-nav">
                     <li><a href="#">Home</a></li>
-                    <li><a href="iphone.html">iPhone</a></li>
-                    <li><a href="samsung.html">Samsung Galaxy</a></li>
-                    <li><a href="cart.html">Cart</a></li>
-                    <li><a href="#">Wishlist</a></li>
+                    <li><a href="../iphone.html">iPhone</a></li>
+                    <li><a href="../samsung.html">Samsung Galaxy</a></li>
+                    <li><a href="../cart.html">Cart</a></li>
+                    <li><a href="../wishlist.html">Wishlist</a></li>
                 </ul>
             </div>
 
             <!-- KOLOM 3: HUBUNGI KAMI -->
             <div class="footer-hubungi">
                 <h3 class="footer-judul">
-                    <img src="icons/headset.svg" alt="">
+                    <img src="../assets/icons/headset.svg" alt="">
                     Hubungi Kami
                 </h3>
                 <ul class="footer-kontak">
                     <li>
-                        <img src="icons/instagram.svg" alt="">
+                        <img src="../assets/icons/instagram.svg" alt="">
                         <a href="https://www.instagram.com" target="_blank">
                             @gadbox.id</a>
                     </li>
                     <li>
-                        <img src="icons/email.svg" alt="">
+                        <img src="../assets/icons/email.svg" alt="">
                         <a href="https://mail.google.com/mail/u/0/" target="_blank">info@gadbox.id</a>
                     </li>
                 </ul>
@@ -161,34 +162,9 @@
         </div>
     </footer>
 
-<script>
-      var TENOR = 24;
-      function rupiah(n) { return "Rp " + new Intl.NumberFormat("id-ID").format(n); }
-
-      var gambar = document.getElementById("gambar-produk");
-      var tombolWarna = document.querySelectorAll(".btn-warna");
-      tombolWarna.forEach(function (tombol) {
-        tombol.addEventListener("click", function () {
-          tombolWarna.forEach(function (t) { t.classList.remove("active"); });
-          tombol.classList.add("active");
-          gambar.src = tombol.dataset.gambar;
-        });
-      });
-
-      var hargaEl = document.getElementById("harga");
-      var cicilanEl = document.getElementById("cicilan");
-      var tombolKapasitas = document.querySelectorAll(".btn-kapasitas");
-      tombolKapasitas.forEach(function (tombol) {
-        tombol.addEventListener("click", function () {
-          tombolKapasitas.forEach(function (t) { t.classList.remove("active"); });
-          tombol.classList.add("active");
-          var harga = Number(tombol.dataset.harga);
-          hargaEl.textContent = rupiah(harga);
-          cicilanEl.textContent = rupiah(Math.round(harga / TENOR)) + "/bln. untuk " + TENOR + " bln.*";
-        });
-      });
-    </script>
-      <script src="search.js"></script>
-    <script src="navbar.js"></script>
+<script src="../js/produk.js"></script>
+      <script src="../js/search.js"></script>
+    <script src="../js/navbar.js"></script>
+    <script src="../js/wishlist.js"></script>
 </body>
 </html>

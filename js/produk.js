@@ -87,7 +87,7 @@ function ambilDataProduk() {
         kapasitas: kapasitasTeks,
         warna: warnaAktif ? warnaAktif.getAttribute('title') : '',
         harga: kapasitasAktif ? Number(kapasitasAktif.dataset.harga) : 0,
-        gambar: gambarEl ? gambarEl.getAttribute('src') : ''
+        gambar: gambarEl ? gambarEl.getAttribute('src').replace(/^(\.\.\/)+/, '') : ''
     };
 }
 
@@ -132,6 +132,12 @@ if (tombolKeranjang) {
         localStorage.setItem('gadbox_cart', JSON.stringify(cart));
 
         // Pindah ke halaman keranjang
-        window.location.href = 'cart.html';
+        window.location.href = pathHalaman('cart.html');
     });
+}
+/* Restrukturisasi folder: halaman detail sekarang ada di subfolder
+   ip/ & samsung/. Menuju halaman di root perlu awalan "../" dari sana. */
+function pathHalaman(hal) {
+    var diSubfolder = /\/(ip|samsung)\//.test(window.location.pathname);
+    return (diSubfolder ? '../' : '') + hal;
 }

@@ -1,0 +1,105 @@
+/* ============================================================
+   IKON HATI WISHLIST (wishlist-hati.css)
+   Dipakai halaman Kategori (iphone/samsung) dan Detail Produk.
+   Hanya MENAMBAH style tombol hati — kartu, navbar, footer,
+   dan tombol yang sudah ada tidak diubah.
+   ============================================================ */
+
+/* ---------- HATI DI KARTU KATEGORI ---------- */
+/* Kartu kategori dibuat position:relative supaya tombol hati
+   bisa absolut di pojok kanan atas. Tidak mengubah tampilan lain. */
+.kategori-item {
+    position: relative;
+}
+
+.tombol-hati {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(41, 36, 92, 0.20);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    z-index: 2;                     /* tetap terlihat di atas gambar */
+    color: #29245C;                 /* hati outline: ungu gelap */
+    transition: transform 0.15s ease;
+}
+
+.tombol-hati .ikon-hati {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+/* Hati terisi (aktif): ungu Gadbox */
+.tombol-hati.aktif {
+    color: #7357C8;
+}
+
+.tombol-hati:hover {
+    transform: scale(1.08);
+    background: #F1EEFA;
+}
+
+/* ---------- HATI DI HALAMAN DETAIL PRODUK ---------- */
+/* Tombol berada di baris .tombol-pembelian, sebelum
+   "Tambah ke Keranjang". Ukuran & tinggi menyesuaikan tombol
+   yang sudah ada supaya baris tetap sejajar. */
+.btn-wishlist {
+    flex: 0 0 auto;                /* tidak melebar, tidak mendesak */
+    width: 52px;
+    padding: 16px 0;
+    border: none;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    border: 1px solid #29245C;    /* senada tombol lain */
+    color: #29245C;                /* hati outline: ungu gelap */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-wishlist .ikon-hati {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+/* Hati terisi (aktif): ungu Gadbox */
+.btn-wishlist.aktif {
+    background-color: #F1EEFA;
+    border-color: #7357C8;
+    color: #7357C8;
+}
+
+.btn-wishlist:hover {
+    opacity: 0.85;
+}
+
+/* Di HP tetap muat: tombol hati menyusut bareng tombol lain */
+@media screen and (max-width: 600px) {
+    .btn-wishlist {
+        width: 44px;
+        padding: 12px 0;
+    }
+
+    .tombol-hati {
+        width: 30px;
+        height: 30px;
+        top: 6px;
+        right: 6px;
+    }
+
+    .tombol-hati .ikon-hati {
+        width: 16px;
+        height: 16px;
+    }
+}
